@@ -364,3 +364,4 @@ Object.assign(WORDS, {
   "แดง ล้อทอง": ["Merah, rim emas", "Red, gold wheels", "红色，金色轮圈", "ميره، ريم امس"],
   "ดูรูปลูกค้าทั้งหมด {n} รูป": ["Lihat semua {n} gambar pelanggan", "See all {n} customer photos", "查看全部 {n} 张客户照片", "ليهت سموا {n} ݢمبر ڤلڠݢن"],
 });
+WORDS['โปรประจำปี มีครั้งเดียว'] = ['Promosi tahunan, sekali setahun', 'Annual offer, once a year', '年度优惠，一年一次', 'ڤروموسي تاهونن، سكالي ستاهون'];

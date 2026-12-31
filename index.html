@@ -25,7 +25,7 @@
 <link rel="icon" href="icon.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="fonts/anuphan-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2cb0918f">
+<link rel="stylesheet" href="style.css?v=f5fe67c8">
 <link rel="stylesheet" href="bot.css?v=06bf85ef">
 </head>
 <body>
@@ -88,33 +88,35 @@
 
 <section class="bikes" id="moto">
   <div class="wrap">
-    <div class="bike-top">
-      <img src="bikes/shop.jpg" width="1200" height="1000" loading="lazy" alt="จักรยานยนต์มือสองจอดเรียงกันที่ร้าน">
+    <div class="bike-head">
       <div>
         <h2>จักรยานยนต์มือสอง</h2>
         <p class="lead">ที่ร้านขายจักรยานยนต์มือสองด้วย รถในรูปขายหมดแล้ว สอบถามรุ่นและราคาที่มีตอนนี้กับร้านได้เลย</p>
-        <a class="btn" id="moto-ask" target="_blank" rel="noopener">สอบถามจักรยานยนต์ที่มี</a>
-        <small>คันที่ขายเป็นคนละส่วนกับมอเตอร์ไซค์ของแถมในโปรโมชั่น</small>
       </div>
+      <a class="btn" id="moto-ask" target="_blank" rel="noopener">สอบถามจักรยานยนต์ที่มี</a>
     </div>
-    <ul id="sold-bikes"></ul>
+    <div class="bike-show">
+      <img src="bikes/shop.jpg" width="1200" height="1000" loading="lazy" alt="จักรยานยนต์มือสองจอดเรียงกันที่ร้าน">
+      <ul id="sold-bikes"></ul>
+    </div>
+    <small>คันที่ขายเป็นคนละส่วนกับมอเตอร์ไซค์ของแถมในโปรโมชั่น</small>
   </div>
 </section>
 
 <section class="promo" id="promo" hidden>
   <div class="wrap">
-    <img id="promo-photo" width="1122" height="570" loading="lazy" alt="มอเตอร์ไซค์และรถกระบะในโปรโมชั่นปีใหม่">
-    <div>
+    <div class="promo-head">
+      <p class="once">โปรประจำปี มีครั้งเดียว</p>
       <h2 id="promo-title"></h2>
       <p class="lead" id="promo-detail"></p>
-      <ul id="promo-gifts"></ul>
-      <p id="promo-extra"></p>
-      <p id="promo-terms"></p>
       <div class="acts">
         <a class="btn" id="promo-cars" href="#cars">ดูรถที่ร่วมรายการ</a>
         <a class="btn light" id="promo-ask" target="_blank" rel="noopener">สอบถามโปรโมชั่น</a>
       </div>
     </div>
+    <img id="promo-photo" width="1122" height="594" loading="lazy" alt="มอเตอร์ไซค์และรถกระบะในโปรโมชั่นปีใหม่">
+    <ul id="promo-gifts"></ul>
+    <p class="promo-foot"><strong id="promo-extra"></strong> <span id="promo-terms"></span></p>
   </div>
 </section>
 
@@ -282,11 +284,11 @@
     <div class="flogo"><svg role="img" aria-label="ชัยโรจน์ ยูสคาร์"><use href="#logo"/></svg></div>
   </div>
 </footer>
-<script src="shop.js?v=d18978fb"></script>
-<script src="lang.js?v=96da546f"></script>
+<script src="shop.js?v=ea3c889d"></script>
+<script src="lang.js?v=2f4cca6f"></script>
 <script src="core.js?v=c67cb413"></script>
 <script src="bot-lang.js?v=63b8ba27"></script>
-<script src="app.js?v=ee8eaf86"></script>
+<script src="app.js?v=82c5469c"></script>
 <script src="bot.js?v=79b51df0"></script>
 </body>
 </html>

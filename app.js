@@ -60,7 +60,13 @@ chat($('moto-ask'), 'สวัสดี ขอสอบถามเรื่อ�
 
 /* โปรโมชั่น */
 if (PROMO.show) {
-  PROMO.gifts.forEach(x => $('promo-gifts').append(el('li', x)));
+  const art = ['<circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 11h6l3.500 5.500M15 11l-1.500-4H17M7 9h4"/>', '<path d="M5 3c0 7 3 11 7 11s7-4 7-11"/><circle cx="12" cy="17.500" r="3.500"/>', '<rect x="2.500" y="6" width="19" height="12" rx="1.500"/><circle cx="12" cy="12" r="2.800"/><path d="M6 9.500v5M18 9.500v5"/>'];
+  PROMO.gifts.forEach((x, i) => {
+    const li = el('li');
+    if (art[i]) li.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + art[i] + '</svg>';
+    li.append(el('span', x));
+    $('promo-gifts').append(li);
+  });
   for (const k of ['title', 'detail', 'extra', 'terms']) say($('promo-' + k), PROMO[k]);
   $('promo-photo').src = PROMO.photo;
   chat($('promo-ask'), 'สวัสดี ขอสอบถามโปรโมชั่นปีใหม่');
@@ -200,7 +206,10 @@ for (const b of SOLD_BIKES) {
   const li = el('li'), pic = el('div', '', 'pic'), im = Object.assign(el('img'), { src:b.photo, width:880, height:660, loading:'lazy' });
   keep(im, 'alt', '{x} สี{y} ขายแล้ว', { x:b.name, y:b.color });
   pic.append(im, el('span', 'ขายแล้ว', 'gift'));
-  li.append(pic, el('strong', b.name), el('span', b.color));
+  const cap = el('p');
+  cap.append(el('strong', b.name), el('span', b.color));
+  pic.append(cap);
+  li.append(pic);
   $('sold-bikes').append(li);
 }
 
