@@ -412,3 +412,5 @@ WORDS['คลิปถัดไป'] = ['Klip seterusnya', 'Next clips', '下一
 Object.assign(WORDS, {
   "ต่อ พ.ร.บ.": ["Insurans wajib", "Compulsory insurance", "强制保险", "اينسورنس واجب"],
 });
+WORDS['เปิดเสียง'] = ['Buka suara', 'Sound on', '打开声音', 'بوك سوارا'];
+WORDS['ปิดเสียง'] = ['Tutup suara', 'Sound off', '关闭声音', 'توتوڤ سوارا'];

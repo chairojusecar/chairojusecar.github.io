@@ -407,3 +407,5 @@ nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--yellow
 }
 [dir=rtl] .promo img{width:100%}@media(max-width:900px){[dir=rtl] .promo img{margin-inline:0}}
 @media(min-width:1341px) and (max-width:1470px){html:not([lang=th]) #nav{gap:0;font-size:1rem}html:not([lang=th]) #nav a{padding-inline:9px}}
+#film-sound{position:absolute;inset-inline-start:20px;bottom:20px;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 20px 0 16px;border:0;border-radius:26px;background:var(--yellow);color:var(--ink);font:700 1.0625rem/1 inherit;font-family:inherit;font-size:1.0625rem;font-weight:700;cursor:pointer}
+#film-sound:hover{background:#fff}#film-sound svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#film-sound:not(.on) .wave,#film-sound.on .cross{display:none}#film-sound.on{background:#14171Cd9;color:#fff}

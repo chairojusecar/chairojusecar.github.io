@@ -159,6 +159,7 @@ mute.type = 'button'; mute.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="tr
 mute.onclick = () => { quiet = !quiet; store(local, 'mute', quiet ? 1 : 0); tone(); if (quiet) hush(); };
 tone();
 function salam() {
+  dispatchEvent(new Event('bot-open'));
   if (quiet || store(visit, 'salam')) return;
   store(visit, 'salam', 1);
   if (SHOP.greeting) { sound = new Audio(SHOP.greeting); sound.play().catch(() => {}); return; }

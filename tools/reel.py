@@ -1,4 +1,4 @@
-# วิดีโอสั้นจากรูปจริงของร้านและรถ (ไม่มีเสียง) รัน: python3 tools/reel.py ต้องมี opencv และ ffmpeg
+# วิดีโอสั้นจากรูปจริงของร้านและรถ แล้วรัน tools/music.py ต่อเพื่อใส่เสียง รัน: python3 tools/reel.py ต้องมี opencv และ ffmpeg
 import cv2,numpy as np,subprocess,os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 FPS,D,X=24,2.5,.55 # วินาทีต่อภาพ และช่วงเปลี่ยนภาพ
