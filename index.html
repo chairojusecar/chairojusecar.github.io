@@ -25,7 +25,7 @@
 <link rel="icon" href="icon.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="fonts/anuphan-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=f5fe67c8">
+<link rel="stylesheet" href="style.css?v=770851d3">
 <link rel="stylesheet" href="bot.css?v=06bf85ef">
 </head>
 <body>
@@ -55,22 +55,20 @@
 <main id="home">
 <div class="hero" id="main">
   <picture><source media="(max-width:900px)" srcset="shopfront-m.webp?v=27e25d43" width="1080" height="840"><img src="shopfront.webp?v=c3cd55f5" width="2400" height="840" fetchpriority="high" alt="บังอานัส เจ้าของร้าน ยืนหน้าเต็นท์รถชัยโรจน์ ยูสคาร์ หลังคาสีเหลืองดำ มีรถจอดเรียงอยู่ด้านหลัง"></picture>
-  <div class="wrap">
-    <div class="say">
-      <h1>ชัยโรจน์ ยูสคาร์</h1>
-      <p>รถยนต์และจักรยานยนต์มือสอง สงขลา</p>
-      <div class="acts">
-        <a class="btn" href="#cars">เลือกดูรถ</a>
-        <a class="btn light" data-phone hidden></a>
-      </div>
+  <div class="name"><div class="wrap say">
+    <h1>ชัยโรจน์ ยูสคาร์</h1>
+    <p>รถยนต์และจักรยานยนต์มือสอง สงขลา</p>
+    <div class="acts">
+      <a class="btn" href="#cars">เลือกดูรถ</a>
+      <a class="btn light" data-phone hidden></a>
     </div>
-    <dl class="proof">
+  </div></div>
+  <div class="trust"><dl class="wrap proof">
       <div><dt>ประสบการณ์</dt><dd id="years"></dd></div>
       <div><dt>รีวิวจากลูกค้า</dt><dd><a id="reviews" href="https://www.facebook.com/ChairojUseCar/reviews" target="_blank" rel="noopener" hidden></a></dd></div>
       <div><dt>ดำเนินงานโดย</dt><dd id="company"></dd></div>
       <div><dt>ที่ตั้งร้าน</dt><dd><a href="#way" id="place"></a></dd></div>
-    </dl>
-  </div>
+    </dl></div>
 </div>
 <div class="finder" id="finder" hidden>
   <div class="wrap"><p>เลือกตามงบ</p><div id="budgets"></div></div>
@@ -83,23 +81,6 @@
 <!-- car-links -->
 <ul class="more"><li><a href="car/dmax-2018.html">Isuzu D-Max Cab4 1.9 Ddi ปี 2018 385,000 บาท</a></li><li><a href="car/mirage-2021.html">Mitsubishi Mirage 1.2 ปี 2021 329,000 บาท</a></li><li><a href="car/vios-2015.html">Toyota Vios 1.5 E ปี 2015 259,000 บาท</a></li><li><a href="car/yaris-2016.html">Toyota Yaris 1.2 E เกียร์ AT ปี 2016 299,000 บาท</a></li><li><a href="car/city-2012.html">Honda City V+ ปี 2012 239,000 บาท</a></li><li><a href="car/yaris-2015.html">Toyota Yaris 1.2 เกียร์ AT ปี 2015 249,000 บาท</a></li><li><a href="car/vios-e-2011.html">Toyota Vios E ปี 2011 169,000 บาท</a></li><li><a href="car/vios-2011.html">Toyota Vios 1.5 E เกียร์ออโต้ ปี 2011 สอบถามราคา</a></li><li><a href="car/dmax-2013.html">Isuzu D-Max X-Series ปี 2013 329,000 บาท</a></li><li><a href="car/dmax-2015.html">Isuzu D-Max S Spacecab ปี 2015 299,000 บาท</a></li><li><a href="car/dmax-2010.html">Isuzu D-Max Hi-Lander Space Cab 2.5 i-TEQ ปี 2010 255,000 บาท</a></li><li><a href="car/vios-2013.html">Toyota Vios 1.5 E จดทะเบียนปี 2013 239,000 บาท</a></li><li><a href="car/civic-fd-2010.html">Honda Civic FD ปี 2010 199,000 บาท</a></li><li><a href="car/civic-2010.html">Honda Civic Top ปี 2010 199,000 บาท</a></li><li><a href="car/attrage-2014.html">Mitsubishi Attrage 1.2 GLX ปี 2014 169,000 บาท</a></li><li><a href="car/jazz-2009.html">Honda Jazz SV ปี 2009 169,000 บาท</a></li><li><a href="car/altis-2009.html">Toyota Corolla Altis 1.6 E ปี 2009 159,000 บาท</a></li></ul>
 <!-- /car-links -->
-  </div>
-</section>
-
-<section class="bikes" id="moto">
-  <div class="wrap">
-    <div class="bike-head">
-      <div>
-        <h2>จักรยานยนต์มือสอง</h2>
-        <p class="lead">ที่ร้านขายจักรยานยนต์มือสองด้วย รถในรูปขายหมดแล้ว สอบถามรุ่นและราคาที่มีตอนนี้กับร้านได้เลย</p>
-      </div>
-      <a class="btn" id="moto-ask" target="_blank" rel="noopener">สอบถามจักรยานยนต์ที่มี</a>
-    </div>
-    <div class="bike-show">
-      <img src="bikes/shop.jpg" width="1200" height="1000" loading="lazy" alt="จักรยานยนต์มือสองจอดเรียงกันที่ร้าน">
-      <ul id="sold-bikes"></ul>
-    </div>
-    <small>คันที่ขายเป็นคนละส่วนกับมอเตอร์ไซค์ของแถมในโปรโมชั่น</small>
   </div>
 </section>
 
@@ -117,6 +98,41 @@
     <img id="promo-photo" width="1122" height="594" loading="lazy" alt="มอเตอร์ไซค์และรถกระบะในโปรโมชั่นปีใหม่">
     <ul id="promo-gifts"></ul>
     <p class="promo-foot"><strong id="promo-extra"></strong> <span id="promo-terms"></span></p>
+  </div>
+</section>
+
+<section class="reel" id="videos">
+  <div class="reel-top">
+    <div class="reel-say">
+      <h2>รถจริง ร้านจริง</h2>
+      <p class="lead">ดูรูปและวิดีโอก่อน แล้วมาดูคันจริงที่ร้านเกาะแต้ว</p>
+      <a class="btn" href="#way">ทางมาร้าน</a>
+    </div>
+    <div class="reel-film">
+      <video id="film" muted loop playsinline preload="none" width="1280" height="720" aria-label="ภาพหน้าร้านและรถมือสองของร้าน"></video>
+      <button type="button" id="film-btn" aria-label="เล่นวิดีโอ"></button>
+    </div>
+  </div>
+  <div class="wrap" id="clips-box" hidden>
+    <h3>วิดีโอจากร้าน</h3>
+    <ul id="clips"></ul>
+  </div>
+</section>
+
+<section class="bikes" id="moto">
+  <div class="wrap">
+    <div class="bike-head">
+      <div>
+        <h2>จักรยานยนต์มือสอง</h2>
+        <p class="lead">ที่ร้านขายจักรยานยนต์มือสองด้วย รถในรูปขายหมดแล้ว สอบถามรุ่นและราคาที่มีตอนนี้กับร้านได้เลย</p>
+      </div>
+      <a class="btn" id="moto-ask" target="_blank" rel="noopener">สอบถามจักรยานยนต์ที่มี</a>
+    </div>
+    <div class="bike-show">
+      <img src="bikes/shop.jpg" width="1200" height="1000" loading="lazy" alt="จักรยานยนต์มือสองจอดเรียงกันที่ร้าน">
+      <ul id="sold-bikes"></ul>
+    </div>
+    <small>คันที่ขายเป็นคนละส่วนกับมอเตอร์ไซค์ของแถมในโปรโมชั่น</small>
   </div>
 </section>
 
@@ -253,13 +269,6 @@
   </div>
 </section>
 
-<section class="videos" id="videos" hidden>
-  <div class="wrap">
-    <h2>วิดีโอจากร้าน</h2>
-    <ul id="clips"></ul>
-  </div>
-</section>
-
 <section class="way" id="way" hidden>
   <div class="wrap">
     <div class="where">
@@ -285,10 +294,10 @@
   </div>
 </footer>
 <script src="shop.js?v=ea3c889d"></script>
-<script src="lang.js?v=2f4cca6f"></script>
+<script src="lang.js?v=824047f5"></script>
 <script src="core.js?v=c67cb413"></script>
 <script src="bot-lang.js?v=63b8ba27"></script>
-<script src="app.js?v=82c5469c"></script>
+<script src="app.js?v=b3df1d1b"></script>
 <script src="bot.js?v=79b51df0"></script>
 </body>
 </html>

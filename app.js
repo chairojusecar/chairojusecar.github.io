@@ -248,7 +248,7 @@ VIDEOS.forEach((v, i) => {
   li.append(go);
   $('clips').append(li);
 });
-$('videos').hidden = !VIDEOS.length;
+$('clips-box').hidden = !VIDEOS.length;
 
 $('promo-cars').addEventListener('click', () => { const m = document.querySelector('.sorts select'); if (m) m.value = ''; const i = document.querySelector('[name=show][value="ร่วมโปรปีใหม่"]'); if (i && !i.checked) i.click(); });
 
@@ -562,3 +562,16 @@ try { saved = saved || localStorage.getItem('lang'); } catch {}
 addEventListener('hashchange', route);
 route();
 setLang(saved);
+
+/* วิดีโอหน้าร้าน เล่นเองเมื่อเลื่อนมาถึง ไม่เล่นเองถ้าเครื่องตั้งลดการเคลื่อนไหวหรือประหยัดเน็ต */
+{
+  const v = $('film'), b = $('film-btn'), m = innerWidth <= 900 ? '-m' : '';
+  let auto = !matchMedia('(prefers-reduced-motion:reduce)').matches && !navigator.connection?.saveData;
+  v.poster = 'video/shop' + m + '.jpg';
+  const show = () => { b.classList.toggle('on', !v.paused); keep(b, 'aria-label', v.paused ? 'เล่นวิดีโอ' : 'หยุดวิดีโอ'); };
+  const play = () => { if (!v.src) v.src = 'video/shop' + m + '.mp4'; v.play().catch(() => {}); };
+  v.addEventListener('play', show); v.addEventListener('pause', show);
+  b.addEventListener('click', () => { auto = v.paused; v.paused ? play() : v.pause(); });
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && auto) play(); else if (!e.isIntersecting) v.pause(); }, { threshold:.25 }).observe(v);
+  show();
+}

@@ -365,3 +365,8 @@ Object.assign(WORDS, {
   "ดูรูปลูกค้าทั้งหมด {n} รูป": ["Lihat semua {n} gambar pelanggan", "See all {n} customer photos", "查看全部 {n} 张客户照片", "ليهت سموا {n} ݢمبر ڤلڠݢن"],
 });
 WORDS['โปรประจำปี มีครั้งเดียว'] = ['Promosi tahunan, sekali setahun', 'Annual offer, once a year', '年度优惠，一年一次', 'ڤروموسي تاهونن، سكالي ستاهون'];
+WORDS['รถจริง ร้านจริง'] = ['Kereta sebenar, kedai sebenar', 'Real cars, real shop', '真车实店', 'كريتا سبنر، كداي سبنر'];
+WORDS['ดูรูปและวิดีโอก่อน แล้วมาดูคันจริงที่ร้านเกาะแต้ว'] = ['Lihat gambar dan video dahulu, kemudian datang lihat keretanya di kedai kami di Ko Taeo.', 'See the photos and videos first, then come and see the car at our shop in Ko Taeo.', '先看照片和视频，再到 Ko Taeo 门店看实车。', 'ليهت ݢمبر دان ۏيديو دهولو، كمودين داتڠ ليهت كريتاڽ د كداي كامي د كو تايو.'];
+WORDS['ภาพหน้าร้านและรถมือสองของร้าน'] = ['Gambar kedai dan kereta terpakai kami', 'Views of the shop and its used cars', '门店与二手车画面', 'ݢمبر كداي دان كريتا ترڤاكاي كامي'];
+WORDS['เล่นวิดีโอ'] = ['Mainkan video', 'Play video', '播放视频', 'ماءين ۏيديو'];
+WORDS['หยุดวิดีโอ'] = ['Jeda video', 'Pause video', '暂停视频', 'هنتي ۏيديو'];
