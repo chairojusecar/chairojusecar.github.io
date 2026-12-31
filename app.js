@@ -43,13 +43,15 @@ const ICONS = [
   'M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4',
   'M5 3h10l4 4v14H5zM9 15l6-6M9.5 9.5h.01M14.5 14.5h.01',
   'M9 4H5v17h14V4h-4M9 2.5h6v3H9zM8.5 13.5l2.5 2.5 4.5-5',
+  'M12 3l7.5 2.5v6c0 4.500-3 7.700-7.500 9.500-4.500-1.800-7.500-5-7.500-9.500v-6zM8.500 12l2.500 2.500 4.500-5',
   'M3 6h18v12H3zM6.5 10h4M6.5 14h4M14 10h3.5M14 14h3.5',
+  'M5.500 13a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7M18.500 13a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7M5.500 16.500L9 11h6l3.500 5.500M15 11l-1.500-4H17M7 9h4',
 ];
 for (const [i, x] of SERVICES.entries()) {
   const li = el('li'), a = el('a');
   a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[i % ICONS.length]}"/></svg>`;
   a.append(el('span', x));
-  const to = { 'จัดไฟแนนซ์':'#finance', 'เช็กสภาพรถทั่วไป':'service.html#check', 'งานทะเบียนรถ':'service.html#registry' }[x];
+  const to = { 'จัดไฟแนนซ์':'#finance', 'เช็กสภาพรถทั่วไป':'service.html#check', 'งานทะเบียนรถ':'service.html#registry', 'ต่อ พ.ร.บ.':'prb.html', 'จักรยานยนต์มือสอง':'#moto' }[x];
   if (!to) { chat(a, 'สวัสดี ขอสอบถามเรื่อง{x}', { x }); a.target = '_blank'; a.rel = 'noopener'; }
   else if (to[0] === '#') a.href = to; else a.dataset.page = to;
   li.append(a);

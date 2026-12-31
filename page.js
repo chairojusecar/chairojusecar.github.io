@@ -7,6 +7,9 @@ if (SHOP.phone) for (const a of document.querySelectorAll('[data-phone]')) {
 say($('addr'), SHOP.address);
 for (const [id, x] of [['moto-ask', 'จักรยานยนต์มือสองที่มีขายตอนนี้'], ['check-ask', 'เช็กสภาพรถทั่วไป'], ['registry-ask', 'งานทะเบียนรถ']]) if ($(id)) chat($(id), 'สวัสดี ขอสอบถามเรื่อง{x}', { x });
 
+for (const a of document.querySelectorAll('[data-ask]')) chat(a, 'สวัสดี ขอสอบถามเรื่อง{x}', { x:a.dataset.ask });
+if ($('prb-map')) $('prb-map').href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(SHOP.location);
+
 function menu(open) {
   $('menu').setAttribute('aria-expanded', open);
   $('nav').classList.toggle('open', open);

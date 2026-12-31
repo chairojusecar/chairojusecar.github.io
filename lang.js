@@ -408,3 +408,7 @@ Object.assign(WORDS, {
 });
 WORDS['คลิปก่อนหน้า'] = ['Klip sebelumnya', 'Previous clips', '上一个短视频', 'كليڤ سبلومڽ'];
 WORDS['คลิปถัดไป'] = ['Klip seterusnya', 'Next clips', '下一个短视频', 'كليڤ ستروسڽ'];
+
+Object.assign(WORDS, {
+  "ต่อ พ.ร.บ.": ["Insurans wajib", "Compulsory insurance", "强制保险", "اينسورنس واجب"],
+});

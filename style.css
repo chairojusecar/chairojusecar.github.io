@@ -59,7 +59,7 @@ h1{font-size:clamp(2.5rem,4vw,3.5rem);line-height:1.2;letter-spacing:-.015em}
 #budgets{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;flex:1}
 #budgets button,.jump a{display:grid;place-items:center;min-height:52px;padding:6px 14px;border:1px solid #0000;border-radius:4px;background:#fff;color:var(--ink);font:500 1.0625rem/1.35 Anuphan,Naskh,'PingFang SC','Microsoft YaHei',sans-serif;text-align:center;cursor:pointer;transition:border-color .2s}
 #budgets button:hover,.jump a:hover{border-color:var(--ink);background:#fff}
-.services{list-style:none;padding:32px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.services{list-style:none;padding:32px 0 0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
 .services a{display:grid;justify-items:center;align-content:start;gap:12px;height:100%;padding:24px 10px;border-radius:6px;font-weight:500;font-size:1.0625rem;line-height:1.35;text-align:center;text-decoration:none;transition:background .2s}
 .services svg{width:36px;height:36px;fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .services a:hover{background:var(--pale)}
@@ -293,7 +293,7 @@ footer :focus-visible{outline-color:#fff;box-shadow:none}
   .videos{padding-block:64px 0}.docs{padding-block:0 64px}.check,.way{padding-block:64px}.stock{padding-block:32px 64px}
   .acts .btn{flex:1;padding-inline:12px;white-space:nowrap}
   .less>li:nth-child(n+5){display:none}
-  .services{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding-top:20px}.services a{padding:12px 4px;font-size:.9375rem;gap:8px;overflow-wrap:anywhere}
+  .services{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-top:20px}.services a{padding:10px 0;font-size:.875rem;gap:8px;overflow-wrap:anywhere}
   .ask .wrap{gap:0}.ask .wrap>div{padding-block:0 48px;order:-1;padding-top:52px}
   figure{min-height:0;width:min(100%,400px);aspect-ratio:743/850;margin-inline:auto;padding-top:0}figcaption span{bottom:10px;padding:5px 12px}figcaption strong{font-size:1rem}figcaption small{font-size:.875rem;margin-inline-start:2px}
   .result{padding:28px 24px}
@@ -406,3 +406,4 @@ nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--yellow
   #clips{grid-auto-columns:min(72vw,300px);gap:12px;margin-inline:-24px;padding-inline:24px;scroll-padding-inline:24px;scrollbar-width:none}
 }
 [dir=rtl] .promo img{width:100%}@media(max-width:900px){[dir=rtl] .promo img{margin-inline:0}}
+@media(min-width:1341px) and (max-width:1470px){html:not([lang=th]) #nav{gap:0;font-size:1rem}html:not([lang=th]) #nav a{padding-inline:9px}}

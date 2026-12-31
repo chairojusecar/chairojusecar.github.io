@@ -93,12 +93,20 @@ fs.mkdirSync(at('car'));
 for (const c of cars) fs.writeFileSync(at(`car/${c.id}.html`), page(c));
 
 const day = new Date().toISOString().slice(0, 10);
-const urls = ['', ...['ms', 'en', 'zh-Hans', 'ms-Arab'].map(l => '?lang=' + l), ...['guide.html', 'service.html', 'free.html'].flatMap(f => [f, ...['ms', 'en', 'zh-Hans', 'ms-Arab'].map(l => `${f}?lang=${l}`)]), ...cars.map(c => `car/${c.id}.html`)];
+const urls = ['', ...['ms', 'en', 'zh-Hans', 'ms-Arab'].map(l => '?lang=' + l), ...['guide.html', 'service.html', 'prb.html', 'free.html'].flatMap(f => [f, ...['ms', 'en', 'zh-Hans', 'ms-Arab'].map(l => `${f}?lang=${l}`)]), ...cars.map(c => `car/${c.id}.html`)];
 fs.writeFileSync(at('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `<url><loc>${URL}${u}</loc><lastmod>${day}</lastmod></url>`).join('\n')}
 </urlset>
 `);
+
+// ข้อมูลหน้า พ.ร.บ. ให้ Google อ่าน ดึงคำถามคำตอบจากหน้าเอง
+{
+  const f = at('prb.html'), s = fs.readFileSync(f, 'utf8'), qa = [...s.matchAll(/<dt>([^<]+)<\/dt><dd>([^<]+)<\/dd><\/div>/g)];
+  if (qa.length < 3) throw Error('คำถามในหน้า พ.ร.บ.');
+  const data = [{ '@context':'https://schema.org', '@type':'Service', name:'ต่อ พ.ร.บ. รถยนต์และมอเตอร์ไซค์', serviceType:'ช่วยดำเนินการต่อ พ.ร.บ.', areaServed:'สงขลา', url:URL + 'prb.html', provider:dealer }, { '@context':'https://schema.org', '@type':'FAQPage', mainEntity:qa.map(([, q, a]) => ({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) }];
+  fs.writeFileSync(f, s.replace(/(<!-- page-data -->)[\s\S]*?(<!-- \/page-data -->)/, (_, a, b) => a + '\n' + data.map(ld).join('\n') + '\n' + b));
+}
 
 let h = fs.readFileSync(at('index.html'), 'utf8');
 const put = (name, s) => { const re = new RegExp(`(<!-- ${name} -->)[\\s\\S]*?(<!-- /${name} -->)`); if (!re.test(h)) throw Error(name); h = h.replace(re, (_, a, b) => `${a}\n${s}\n${b}`); };
@@ -106,6 +114,6 @@ put('shop-data', ld({ '@context':'https://schema.org', ...dealer }));
 put('car-links', `<ul class="more">${cars.map(c => `<li><a href="car/${c.id}.html">${esc(full(c))} ${cost(c)}</a></li>`).join('')}</ul>`);
 const stamp = s => s.replace(/(href|src|srcset)="(\.\.\/)?((?:style\.css|shop\.js|lang\.js|core\.js|app\.js|guide\.css|guide-lang\.js|guide\.js|page\.js|page-lang\.js|bot\.css|bot-lang\.js|bot\.js|shopfront\.webp|shopfront-m\.webp|owner\.webp))(\?v=\w+)?"/g, (_, a, u, f) => `${a}="${u || ''}${f}?v=${require('crypto').createHash('md5').update(fs.readFileSync(at(f))).digest('hex').slice(0, 8)}"`);
 fs.writeFileSync(at('index.html'), stamp(h));
-for (const f of ['guide.html', 'service.html', 'free.html']) fs.writeFileSync(at(f), stamp(fs.readFileSync(at(f), 'utf8')));
+for (const f of ['guide.html', 'service.html', 'prb.html', 'free.html']) fs.writeFileSync(at(f), stamp(fs.readFileSync(at(f), 'utf8')));
 for (const c of cars) { const f = at(`car/${c.id}.html`); fs.writeFileSync(f, stamp(fs.readFileSync(f, 'utf8'))); }
 console.log(cars.length, 'cars');
