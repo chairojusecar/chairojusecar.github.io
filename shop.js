@@ -39,6 +39,13 @@ const PROMO = {
 // ลิงก์เต็มแบบ https://www.facebook.com/reel/ตัวเลข จะเล่นในหน้าเว็บได้เลย ลิงก์แบบ /share/ จะเป็นปุ่มเปิดไป Facebook
 // ภาพลูกค้ารับรถ ลงเฉพาะรูปที่ลูกค้าอนุญาตแล้ว ถ้าว่างไว้ ส่วนนี้จะไม่แสดง
 const THANKS = [
+  { photo: 'reviews/1.jpg', label: 'ส่งมอบรถถึงบ้าน' },
+  { photo: 'reviews/2.jpg', label: 'ปิดการขายเงินสด' },
+  { photo: 'reviews/3.jpg', label: 'ขอบคุณลูกค้า', side: 'left' },
+  { photo: 'reviews/4.jpg', label: 'จองเงินสด', side: 'left' },
+  { photo: 'reviews/5.jpg', label: 'ขอบคุณลูกค้า' },
+  { photo: 'reviews/6.jpg', label: 'ขอบคุณลูกค้า' },
+  { photo: 'reviews/7.jpg', label: 'ขอบคุณลูกค้า' },
 ];
 
 const VIDEOS = [
@@ -314,7 +321,7 @@ const CARS = [
     registered: '',
     km: '180,000',
     warranty: '',
-    sold: true,     // รูปส่งมอบให้ลูกค้าแล้ว ทะเบียน 8881
+    // ทะเบียน 8881 ร้านยืนยัน 31 ธ.ค. ว่ายังไม่ขาย
     photos: ['cars/jazz-rear.jpg', 'cars/jazz-front.jpg', 'cars/jazz-cabin.jpg'],
   },
   {

@@ -1,6 +1,6 @@
 # เว็บไซต์ ชัยโรจน์ ยูสคาร์
 
-https://salincalyna.github.io/chairoj-usecar/
+https://chairojusecar.github.io/
 
 - แก้เบอร์โทร ไลน์ ที่อยู่ และรายการรถ และโปรโมชั่นได้ที่ `shop.js` ไฟล์เดียว
 - แผนที่ใช้ช่อง `location` ของ `shop.js` ใส่พิกัดจะแม่นกว่าใส่ที่อยู่

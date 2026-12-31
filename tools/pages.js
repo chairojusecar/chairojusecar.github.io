@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..'), at = f => path.join(root, f);
 const { SHOP, CARS } = new Function(fs.readFileSync(at('shop.js'), 'utf8') + ';return { SHOP, CARS }')();
-const URL = 'https://salincalyna.github.io/chairoj-usecar/', NAME = 'ชัยโรจน์ ยูสคาร์';
+const URL = 'https://chairojusecar.github.io/', NAME = 'ชัยโรจน์ ยูสคาร์';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[c]);
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 const num = p => +String(p || '').replace(/\D/g, '');
