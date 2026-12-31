@@ -41,8 +41,8 @@ const PROMO = {
 const THANKS = [
   { photo: 'reviews/1.jpg', label: 'ส่งมอบรถถึงบ้าน' },
   { photo: 'reviews/2.jpg', label: 'ปิดการขายเงินสด' },
-  { photo: 'reviews/3.jpg', label: 'ขอบคุณลูกค้า', side: 'left' },
-  { photo: 'reviews/4.jpg', label: 'จองเงินสด', side: 'left' },
+  { photo: 'reviews/3.jpg', label: 'ขอบคุณลูกค้า' },
+  { photo: 'reviews/4.jpg', label: 'จองเงินสด' },
   { photo: 'reviews/5.jpg', label: 'ขอบคุณลูกค้า' },
   { photo: 'reviews/6.jpg', label: 'ขอบคุณลูกค้า' },
   { photo: 'reviews/7.jpg', label: 'ขอบคุณลูกค้า' },
@@ -55,7 +55,7 @@ const VIDEOS = [
 ];
 
 // รถหนึ่งคันคือหนึ่งก้อน { ... } คั่นแต่ละคันด้วยจุลภาค
-// id คือชื่อในลิงก์ของรถคันนั้น ใช้ภาษาอังกฤษและห้ามซ้ำกัน เช่น .../chairoj-usecar/#car-yaris-2015
+// id คือชื่อในลิงก์ของรถคันนั้น ใช้ภาษาอังกฤษและห้ามซ้ำกัน เช่น .../#car-yaris-2015
 // อัปโหลดรูปไว้ในโฟลเดอร์ cars/ แล้วใส่ชื่อไฟล์ใน photos รูปแรกคือรูปใหญ่
 // จุดเด่นของรถใส่ใน points ได้หลายข้อ
 // ขายแล้วให้เปลี่ยน sold เป็น true

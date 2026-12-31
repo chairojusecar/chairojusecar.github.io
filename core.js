@@ -29,7 +29,7 @@ function translate(root) {
     if (old) keep(n, 'text', ...old.text);
     else if (/[ก-๙]/.test(n.data) && !n.parentElement.closest('script,#lang')) keep(n, 'text', n.data.trim());
   }
-  for (const e of root.querySelectorAll('[aria-label],[alt],[title]')) for (const k of ['aria-label', 'alt', 'title']) {
+  for (const e of root.querySelectorAll('[aria-label],[alt],[title],[placeholder]')) for (const k of ['aria-label', 'alt', 'title', 'placeholder']) {
     const old = memo.get(e);
     if (old && old[k]) keep(e, k, ...old[k]);
     else if (/[ก-๙]/.test(e.getAttribute(k) || '')) keep(e, k, e.getAttribute(k));

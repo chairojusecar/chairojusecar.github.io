@@ -49,15 +49,14 @@ for (const [i, x] of SERVICES.entries()) {
   const li = el('li'), a = el('a');
   a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[i % ICONS.length]}"/></svg>`;
   a.append(el('span', x));
-  chat(a, 'สวัสดี ขอสอบถามเรื่อง{x}', { x });
-  a.target = '_blank'; a.rel = 'noopener';
+  const to = { 'จัดไฟแนนซ์':'#finance', 'เช็กสภาพรถทั่วไป':'service.html#check', 'งานทะเบียนรถ':'service.html#registry' }[x];
+  if (!to) { chat(a, 'สวัสดี ขอสอบถามเรื่อง{x}', { x }); a.target = '_blank'; a.rel = 'noopener'; }
+  else if (to[0] === '#') a.href = to; else a.dataset.page = to;
   li.append(a);
   $('services').append(li);
 }
 
 chat($('moto-ask'), 'สวัสดี ขอสอบถามเรื่อง{x}', { x:'จักรยานยนต์มือสองที่มีขายตอนนี้' });
-chat($('registry-ask'), 'สวัสดี ขอสอบถามเรื่อง{x}', { x:'งานทะเบียนรถ' });
-chat($('check-ask'), 'สวัสดี ขอสอบถามเรื่อง{x}', { x:'เช็กสภาพรถทั่วไป' });
 
 /* โปรโมชั่น */
 if (PROMO.show) {
@@ -164,12 +163,13 @@ if (CARS.length) {
   }
   const more = el('p', '', 'more');
   more.append(link('ดูรถคันอื่นบนเพจ Facebook', 'https://www.facebook.com/ChairojUseCar'));
-  if (CARS.length > 6) {
+  const first = innerWidth <= 900 ? 4 : 6;
+  if (CARS.length > first) {
     ul.classList.add('less');
     const all = el('button', 'ดูรถทั้งหมด {n} คัน', 'btn dark all', { n:CARS.length });
     all.type = 'button';
     const open = () => { ul.classList.remove('less'); all.remove(); };
-    all.addEventListener('click', () => { open(); ul.children[6].querySelector('.btn').focus({ preventScroll:true }); });
+    all.addEventListener('click', () => { open(); ul.children[first].querySelector('.btn').focus({ preventScroll:true }); });
     bar.addEventListener('change', open);
     more.prepend(all);
   }
@@ -197,7 +197,7 @@ if (location.hash === '#loan') tab('loan');
 
 /* ภาพลูกค้ารับรถ */
 for (const v of THANKS) {
-  const li = el('li', '', v.side === 'left' ? 'l' : ''), im = Object.assign(el('img'), { src:v.photo, width:900, height:900, loading:'lazy' });
+  const li = el('li'), im = Object.assign(el('img'), { src:v.photo, width:900, height:900, loading:'lazy' });
   keep(im, 'alt', v.label);
   li.append(im, el('span', v.label));
   $('thanks-list').append(li);
@@ -382,6 +382,7 @@ new IntersectionObserver(([e]) => { coverSeen = e.isIntersecting; bar(); }).obse
 
 function route() {
   const id = decodeURIComponent(location.hash.slice(1));
+  if (/^(docs|registry|check)$/.test(id)) return location.replace('service.html' + location.search + '#' + id);  // ลิงก์เดิมก่อนแยกหน้า
   const c = id.startsWith('car-') && CARS.find(x => 'car-' + x.id === id);
   const wasCar = !$('carview').hidden;
   $('home').hidden = !!c;
@@ -472,28 +473,10 @@ function borrow() {
 $('borrow').addEventListener('input', borrow);
 borrow();
 
-/* จุดเช็กรอบคัน */
-const tips = [...$('tips').children];
-const spots = tips.map((li, i) => {
-  const b = el('button'), name = li.querySelector('h3').textContent;
-  b.type = 'button';
-  b.append(el('span', String(i + 1)));
-  keep(b, 'aria-label', '{n} {x}', { n:i + 1, x:name });
-  b.style.left = li.dataset.x + '%';
-  b.style.top = li.dataset.y + '%';
-  b.addEventListener('click', () => { show(i); li.scrollIntoView({ block:'nearest', behavior:'smooth' }); });
-  $('spots').append(b);
-  return b;
-});
-function show(n) {
-  tips.forEach((li, i) => li.classList.toggle('on', i === n));
-  spots.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
-}
-show(0);
-
 /* ประสบการณ์และชื่อบริษัท */
-for (const e of document.querySelectorAll('[data-years]')) say(e, 'ประสบการณ์มากกว่า {n} ปี', { n:SHOP.years });
-say($('about-co'), 'ซื้อขายรถยนต์และจักรยานยนต์มือสองในสงขลา ดำเนินงานโดย {x}', { x:SHOP.company });
+say($('years'), 'มากกว่า {n} ปี', { n:SHOP.years });
+say($('company'), SHOP.company);
+say($('place'), 'เกาะแต้ว เมืองสงขลา');
 
 /* ช่องทางติดต่อจาก shop.js */
 function contact(label, text, href) {
@@ -521,7 +504,7 @@ if (SHOP.location) {
   setMap = () => { const u = `https://www.google.com/maps?q=${q}&z=16&hl=${{ 'zh-Hans':'zh-CN', 'ms-Arab':'ms' }[lang] || lang}&output=embed`; if ($('gmap') && $('gmap').src !== u) $('gmap').src = u; };
   $('go').href = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
   say($('addr'), SHOP.address);
-  $('way').hidden = $('nav-way').hidden = false;
+  $('way').hidden = false;
 }
 
 /* เลือกภาษา: จำไว้ในเครื่อง และใส่ใน ?lang= เพื่อส่งลิงก์ภาษานั้นให้ลูกค้าได้ */
@@ -555,9 +538,3 @@ try { saved = saved || localStorage.getItem('lang'); } catch {}
 addEventListener('hashchange', route);
 route();
 setLang(saved);
-
-/* หัวเว็บโปร่งใสบนรูปหน้าปก เลื่อนลงแล้วเป็นพื้นขาว */
-const over = () => document.body.classList.toggle('over', !$('home').hidden && scrollY < 40);
-addEventListener('scroll', over, { passive:true });
-new MutationObserver(over).observe($('home'), { attributes:true, attributeFilter:['hidden'] });
-over();

@@ -336,3 +336,17 @@ const WORDS = {
   'อีเมล': ['E-mel', 'Email', '电子邮箱', 'ايميل'],
   'ที่อยู่': ['Alamat', 'Address', '地址', 'علامت'],
 };
+
+// หน้าแรกแบบใหม่และเมนู
+Object.assign(WORDS, {
+  "บริการและเอกสาร": ["Khidmat dan dokumen", "Services and documents", "服务与文件", "خدمت دان دوكومن"],
+  "ของแจกฟรี": ["Muat turun percuma", "Free downloads", "免费下载", "موات تورون ڤرچوما"],
+  "ประสบการณ์": ["Pengalaman", "Experience", "经验", "ڤڠالمن"],
+  "มากกว่า {n} ปี": ["Lebih {n} tahun", "More than {n} years", "超过 {n} 年", "لبيه {n} تاهون"],
+  "รีวิวจากลูกค้า": ["Ulasan pelanggan", "Customer reviews", "客户评价", "اولسن ڤلڠݢن"],
+  "ดำเนินงานโดย": ["Dikendalikan oleh", "Operated by", "经营公司", "دكنداليكن اوليه"],
+  "ที่ตั้งร้าน": ["Lokasi kedai", "Location", "门店位置", "لوكاسي كداي"],
+  "เกาะแต้ว เมืองสงขลา": ["Ko Taeo, Mueang Songkhla", "Ko Taeo, Mueang Songkhla", "宋卡府直辖县 Ko Taeo", "Ko Taeo, Mueang Songkhla"],
+  "เอกสารที่ควรเตรียมและเรื่องควรรู้ก่อนกู้": ["Dokumen dan perkara yang perlu tahu sebelum meminjam", "Documents to prepare and what to know before borrowing", "贷款前需准备的文件与须知", "دوكومن دان ڤركارا يڠ ڤرلو تاهو سبلوم ممينجم"],
+  "บังอานัส เจ้าของร้าน ยืนหน้าเต็นท์รถชัยโรจน์ ยูสคาร์ หลังคาสีเหลืองดำ มีรถจอดเรียงอยู่ด้านหลัง": ["Bang Anas, pemilik kedai, di hadapan Chairoj UseCar berbumbung kuning hitam dengan barisan kereta di belakang", "Bang Anas, the owner, in front of Chairoj UseCar with its yellow and black roof and a row of cars behind", "店主 Bang Anas 站在黄黑屋顶的 Chairoj UseCar 门店前，身后停着一排车", "بڠ انس، تواݢ كداي، د هادڤن Chairoj UseCar دڠن باريسن كريتا د بلاكڠ"],
+});

@@ -7,12 +7,11 @@
 .intro .wrap{position:relative;z-index:1;padding-block:160px 48px}
 .intro h1{font-size:clamp(2.25rem,5vw,4.25rem)}
 .intro p{font-size:1.1875rem;margin-top:10px;max-width:56ch;text-wrap:pretty}
-.jump{display:block;background:var(--ink);color:#fff;font-weight:400}
+.jump{display:block;margin:0;background:var(--pale);font-weight:400}
 .jump .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding-block:22px}
-.jump a{position:relative;isolation:isolate;display:grid;place-items:center;min-height:54px;padding:6px 14px;font-weight:600;font-size:1.125rem;text-align:center;white-space:normal;line-height:1.3;margin-inline:5px}
-.jump a::before{content:'';position:absolute;inset:0;z-index:-1;border:1px solid #6B6B6B;transform:skewX(-10deg);transition:background .2s}
-.jump a:hover{color:var(--ink);background:none}.jump a:hover::before{background:var(--yellow);border-color:var(--yellow)}
-.jump :focus-visible{outline-color:#fff;box-shadow:none}
+.jump .three{grid-template-columns:repeat(3,1fr)}
+.title{padding-block:72px 44px}.title p{margin-top:8px;font-size:1.25rem;color:var(--soft);max-width:60ch;text-wrap:pretty}
+.plain main .docs ul{margin-top:6px}.plain main section{padding-block:80px}.plain main section+section{border-top:1px solid var(--line)}
 
 .choose{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 56px;margin-top:44px}
 .choose h3{font-size:1.375rem}.choose p{margin-top:8px;color:var(--soft)}
