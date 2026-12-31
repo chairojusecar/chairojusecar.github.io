@@ -73,6 +73,11 @@ if (PROMO.show) {
   $('promo').hidden = false;
 }
 
+/* ลิงก์ของรถแต่ละคัน รถยนต์ #car-... จักรยานยนต์ #bike-... */
+BIKES.forEach(b => { b.bike = true; if (b.years) b.years = '\u2066' + b.years + '\u2069'; });
+const hashOf = c => (c.bike ? '#bike-' : '#car-') + c.id;
+const found = () => { const h = decodeURIComponent(location.hash); return [...CARS, ...BIKES].find(x => hashOf(x) === h); };
+
 /* รายการรถจาก shop.js: หน้าแรกเป็นการ์ด กดแล้วเปิดหน้าของรถคันนั้น */
 const link = (text, href, cls) => {
   const a = el('a', text, cls);
@@ -201,16 +206,18 @@ for (const x of ['borrow', 'loan']) {
 }
 if (location.hash === '#loan') tab('loan');
 
-/* จักรยานยนต์ที่ขายแล้ว */
-for (const b of SOLD_BIKES) {
-  const li = el('li'), pic = el('div', '', 'pic'), im = Object.assign(el('img'), { src:b.photo, width:880, height:660, loading:'lazy' });
-  keep(im, 'alt', '{x} สี{y} ขายแล้ว', { x:b.name, y:b.color });
-  pic.append(im, el('span', 'ขายแล้ว', 'gift'));
-  const cap = el('p');
-  cap.append(el('strong', b.name), el('span', b.color));
-  pic.append(cap);
-  li.append(pic);
-  $('sold-bikes').append(li);
+/* จักรยานยนต์ การ์ดแบบเดียวกับรถยนต์ */
+for (const b of BIKES) {
+  const li = el('li'), pic = link('', hashOf(b), 'pic'), buy = el('div', '', 'buy'), go = link('ดูรายละเอียด', hashOf(b), 'btn dark');
+  const im = Object.assign(el('img'), { src:b.photos[0], width:880, height:660, loading:'lazy' });
+  keep(im, 'alt', b.sold ? '{x} สี{y} ขายแล้ว' : '{x} สี{y}', { x:b.name, y:b.color });
+  pic.tabIndex = -1;
+  pic.append(im);
+  if (b.sold) pic.append(el('span', 'ขายแล้ว', 'gift')); else buy.append(priceEl('p', b, 'price'));
+  keep(go, 'aria-label', 'ดูรายละเอียด {x} สี{y}', { x:b.name, y:b.color });
+  buy.append(go);
+  li.append(pic, el('h3', b.name), specs([['{x}', b.color], ['{n} ซีซี', b.cc], b.model ? ['ปี {n}', b.model] : ['โฉมปี {n}', b.years]]), buy);
+  $('bikes').append(li);
 }
 
 /* ภาพลูกค้ารับรถ แสดง 7 รูปแรก กดแล้วดูทั้งหมด บนมือถือเลื่อนข้างได้ครบ */
@@ -233,22 +240,30 @@ if (THANKS.length) {
   $('thanks').hidden = false;
 }
 
-/* วิดีโอจาก Facebook */
+/* คลิปแนวตั้งจาก Facebook โหลดเมื่อเลื่อนมาใกล้ ตัวเล่นของ Facebook กว้าง 267 จึงขยายให้เต็มการ์ด */
+const fit = new ResizeObserver(list => { for (const e of list) e.target.firstChild.style.scale = e.contentRect.width / 267; });
 VIDEOS.forEach((v, i) => {
-  const li = el('li'), id = (v.url.match(/\/(?:reel|videos)\/(\d+)/) || [])[1];
-  if (id) {
-    const f = document.createElement('iframe');
-    f.src = 'https://www.facebook.com/plugins/video.php?show_text=false&width=267&href=' + encodeURIComponent(v.url);
-    f.loading = 'lazy'; f.allowFullscreen = true; f.allow = 'encrypted-media; picture-in-picture; web-share';
-    keep(f, 'title', v.title || 'วิดีโอ {n}', { n:i + 1 });
-    li.append(f);
+  const li = el('li'), reel = /\/(?:reel|videos)\/\d+/.test(v.url);
+  if (reel) {
+    const box = el('div', '', 'play'), f = el('iframe');
+    keep(f, 'title', v.title || 'คลิปที่ {n}', { n:i + 1 });
+    Object.assign(f, { loading:'lazy', width:267, height:476, allowFullscreen:true, allow:'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share' });
+    f.src = 'https://www.facebook.com/plugins/video.php?height=476&href=' + encodeURIComponent(v.url) + '&show_text=false&width=267&t=0';
+    box.append(f);
+    fit.observe(box);
+    li.append(box);
   }
   const go = link('', v.url, 'clip');
-  go.append(el('strong', v.title || 'วิดีโอ {n}', '', { n:i + 1 }), el('span', 'ดูบน Facebook'));
+  go.append(el('strong', v.title || 'คลิปที่ {n}', '', { n:i + 1 }), el('span', 'ดูบน Facebook'));
   li.append(go);
   $('clips').append(li);
 });
 $('clips-box').hidden = !VIDEOS.length;
+$('clips-go').hidden = VIDEOS.length < 5;
+[...$('clips-go').children].forEach((b, i) => b.addEventListener('click', () => {
+  const ul = $('clips'), step = ul.firstChild.offsetWidth * 2 * (i ? 1 : -1) * (document.documentElement.dir === 'rtl' ? -1 : 1);
+  ul.scrollBy({ left:step, behavior:'smooth' });
+}));
 
 $('promo-cars').addEventListener('click', () => { const m = document.querySelector('.sorts select'); if (m) m.value = ''; const i = document.querySelector('[name=show][value="ร่วมโปรปีใหม่"]'); if (i && !i.checked) i.click(); });
 
@@ -319,7 +334,7 @@ function carPage(c) {
   const extra = el('div', '', 'extra'), h = el('h1', c.name);
   h.tabIndex = -1;
   info.append(h, priceEl('p', c, 'price'));
-  for (const [k, v] of [['รุ่นปี', c.model], ['จดทะเบียนปี', c.registered], ['ใช้งานมา', c.km && ['{n} กม.', { n:c.km }]], ['แบบรถ', c.type], ['เครื่องยนต์', c.engine], ['เกียร์', c.gear], ['สี', c.color], ['รับประกัน', c.warranty]]) {
+  for (const [k, v] of [['รุ่นปี', c.model], ['จดทะเบียนปี', c.registered], ['ใช้งานมา', c.km && ['{n} กม.', { n:c.km }]], ['โฉมปี', !c.model && c.years], [c.bike ? 'ประเภท' : 'แบบรถ', c.type], ['เครื่องยนต์', c.cc ? ['{n} ซีซี', { n:c.cc }] : c.engine], ['เกียร์', c.gear], ['สี', c.color], ['รับประกัน', c.warranty]]) {
     if (!v) continue;
     const d = el('div');
     const [s, vars] = [].concat(v);
@@ -327,10 +342,12 @@ function carPage(c) {
     dl.append(d);
   }
   if (dl.children.length) info.append(dl);
+  if (c.bike && !c.model) info.append(el('p', 'ซีซี เกียร์ และโฉมปีเป็นข้อมูลตามรุ่น ไม่ใช่ปีจดทะเบียนของคันนี้', 'note by-model'));
+  if (c.sold) { const m = link('หารุ่นแบบนี้', 'https://m.me/ChairojUseCar', 'btn same'); askSame(m, c); info.append(m); }
   if (c.points && c.points.length) {
     const pl = el('ul', '', 'points');
     c.points.forEach(x => pl.append(el('li', x)));
-    extra.append(el('h2', 'รายละเอียดจากร้าน'), pl);
+    extra.append(el('h2', c.bike && c.sold ? 'จุดที่เห็นในรูป' : 'รายละเอียดจากร้าน'), pl);
   }
   if (PROMO.show && c.promo && !c.sold) {
     const g = el('div', '', 'fin deal');
@@ -360,15 +377,17 @@ function carPage(c) {
   }
   body.append(c.photos && c.photos.length ? gallery(c) : el('div', 'ยังไม่มีรูป', 'ph'), info);
   if (extra.children.length) body.append(extra);
-  const out = [link('กลับไปดูรถทั้งหมด', '#cars', 'back'), body];
-  const others = CARS.filter(x => x !== c && !x.sold).sort((a, b) => (b.type === c.type) - (a.type === c.type)).slice(0, 3);
+  const out = [c.bike ? link('กลับไปดูจักรยานยนต์', '#moto', 'back') : link('กลับไปดูรถทั้งหมด', '#cars', 'back'), body];
+  const others = (c.bike ? BIKES : CARS).filter(x => x !== c && (c.bike || !x.sold)).sort((a, b) => (b.type === c.type) - (a.type === c.type)).slice(0, 3);
   if (others.length) {
     const nav = el('div', '', 'others');
-    nav.append(el('h2', 'รถคันอื่น'));
+    nav.append(el('h2', c.bike ? 'จักรยานยนต์คันอื่น' : 'รถคันอื่น'));
     for (const o of others) {
-      const a = link('', '#car-' + o.id), s = el('span');
+      const a = link('', hashOf(o)), s = el('span');
       if (o.photos && o.photos.length) a.append(photo(o.photos[0], ''));
-      s.append(el('strong', o.name), priceEl('span', o));
+      s.append(el('strong', o.name));
+      if (o.bike) s.append(el('em', o.color));
+      s.append(priceEl('span', o));
       a.append(s);
       nav.append(a);
     }
@@ -383,10 +402,11 @@ let place = 0;  // จำตำแหน่งที่เลื่อนค้�
 document.addEventListener('click', e => {
   const l = e.target.closest('a[href^="#"]');
   if (!l) return;
-  if (!$('home').hidden && l.hash.startsWith('#car-')) place = scrollY;
+  if (!$('home').hidden && /^#(car|bike)-/.test(l.hash)) place = scrollY;
   else if (l.closest('.top')) place = 0;
 });
-const askCar = (a, c) => chat(a, c.model ? 'สวัสดี สนใจ {x} ปี {n} คันนี้ยังอยู่ไหม' : 'สวัสดี สนใจ {x} จดทะเบียนปี {n} คันนี้ยังอยู่ไหม', { x:c.name, n:c.model || c.registered });
+const askSame = (a, c) => chat(a, 'สวัสดี อยากได้ {x} สี{y} แบบที่เห็นในเว็บ มีคันแบบนี้ไหม', { x:c.name, y:c.color });
+const askCar = (a, c) => c.bike && !c.model && !c.registered ? chat(a, 'สวัสดี สนใจ {x} สี{y} คันนี้ยังอยู่ไหม', { x:c.name, y:c.color }) : chat(a, c.model ? 'สวัสดี สนใจ {x} ปี {n} คันนี้ยังอยู่ไหม' : 'สวัสดี สนใจ {x} จดทะเบียนปี {n} คันนี้ยังอยู่ไหม', { x:c.name, n:c.model || c.registered });
 $('zoom').addEventListener('click', e => { if (e.target === $('zoom') || e.target.closest('.close')) $('zoom').close(); });
 
 /* เมนูบนมือถือ */
@@ -407,12 +427,12 @@ new IntersectionObserver(([e]) => { coverSeen = e.isIntersecting; bar(); }).obse
 function route() {
   const id = decodeURIComponent(location.hash.slice(1));
   if (/^(docs|registry|check)$/.test(id)) return location.replace('service.html' + location.search + '#' + id);  // ลิงก์เดิมก่อนแยกหน้า
-  const c = id.startsWith('car-') && CARS.find(x => 'car-' + x.id === id);
+  const c = found();
   const wasCar = !$('carview').hidden;
   $('home').hidden = !!c;
   $('carview').hidden = !c;
   if ($('zoom').open) $('zoom').close();
-  if (c && !c.sold) askCar($('bar-chat'), c); else chat($('bar-chat'));
+  if (c && c.bike && c.sold) askSame($('bar-chat'), c); else if (c && !c.sold) askCar($('bar-chat'), c); else chat($('bar-chat'));
   bar();
   document.title = c ? `${t(c.name)} | ${t('ชัยโรจน์ ยูสคาร์')}` : t(siteTitle);
   if (c) {
@@ -421,7 +441,7 @@ function route() {
     if (window.routed) h.focus({ preventScroll:true });
   } else if (wasCar) {
     const to = id && $(id);
-    if (place && (!id || id === 'cars')) scrollTo({ top:place, behavior:'instant' });
+    if (place && (!id || id === 'cars' || id === 'moto')) scrollTo({ top:place, behavior:'instant' });
     else if (to) to.scrollIntoView({ behavior:'instant' }); else scrollTo({ top:0, behavior:'instant' });
   }
   window.routed = true;
@@ -542,7 +562,7 @@ function setLang(l) {
   for (const [a, m] of chats) chat(a, ...m);
   pick();
   setMap();
-  const c = CARS.find(x => '#car-' + x.id === location.hash);
+  const c = found();
   document.title = c ? `${t(c.name)} | ${t('ชัยโรจน์ ยูสคาร์')}` : t(siteTitle);
   document.querySelector('meta[name=description]').content = t(siteAbout);
 }

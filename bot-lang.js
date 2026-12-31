@@ -52,3 +52,13 @@ Object.assign(WORDS, {
   "คันนี้ในเว็บไม่ได้ระบุประกันไว้ ถามร้านก่อนนะครับ": ["Laman ini tidak menyatakan waranti untuk kereta ini. Sila tanya kedai dahulu.", "The website does not state a warranty for this car. Please ask the shop first.", "网站未注明此车的保修，请先咨询门店。", "لامن اين تيدق مڽاتاكن جامينن اونتوق كريتا اين. سيلا تاڽ كداي دهولو."],
   "มีไฟล์แจกฟรี ทั้งปฏิทิน 2570 คู่มือดูแลรถ และใบเช็กรถมือสอง ดาวน์โหลดได้เลยครับ": ["Ada fail percuma: kalendar 2027, panduan jagaan kereta dan senarai semak. Muat turun sahaja.", "There are free files: a 2027 calendar, a car care guide and a used car checklist. Just download them.", "有免费文件：2027 年日历、养车指南和二手车检查表，可直接下载。", "اد فايل ڤرچوما: كلندر 2027، ڤندوان جاݢاءن كريتا دان سناراي سمق. موات تورون سهاج."],
 });
+
+Object.assign(WORDS, {
+  "สลามมาเลกุม": ["Assalamualaikum", "Assalamualaikum", "Assalamualaikum", "السلام عليكم"],
+  "สวัสดีครับ หารถแบบไหนอยู่ครับ ผมน้องนิ้วโป้ง ระบบตอบอัตโนมัติของร้าน": ["Selamat datang! Cari kereta yang bagaimana? Saya Nong Niu Pong, sistem jawapan automatik kedai.", "Welcome! What kind of car are you looking for? I am Nong Niu Pong, the shop’s automatic assistant.", "您好！想找什么样的车？我是小拇指，本店的自动应答系统。", "سلامت داتڠ! چاري كريتا يڠ باݢايمان؟ ساي نوڠ نيو ڤوڠ، سيستم جواڤن اوتوماتيك كداي."],
+  "เปิดเสียงทักทาย": ["Hidupkan suara salam", "Turn greeting sound on", "开启问候声音", "هيدوڤكن سوارا سلام"],
+  "ปิดเสียงทักทาย": ["Matikan suara salam", "Turn greeting sound off", "关闭问候声音", "ماتيكن سوارا سلام"],
+  "จักรยานยนต์ที่ลงขายในเว็บตอนนี้มีตามนี้ครับ": ["Ini motosikal yang dijual di laman ini sekarang.", "These motorcycles are for sale on the website now.", "网站目前在售的摩托车如下。", "اين موتوسيكل يڠ دجوال د لامن اين سكارڠ."],
+  "ร้านขายจักรยานยนต์มือสองด้วย คันที่ลงในเว็บขายแล้วทุกคัน ถามร้านว่าตอนนี้มีคันไหนได้เลยครับ": ["Kedai juga menjual motosikal terpakai. Semua yang di laman ini sudah dijual. Tanya kedai apa yang ada sekarang.", "The shop also sells used motorcycles. All those on the website are sold. Ask the shop what is available now.", "本店也出售二手摩托车。网站上的均已售出，请向门店咨询现有车辆。", "كداي جوݢ منجوال موتوسيكل ترڤاكاي. سموا يڠ د لامن اين سوده دجوال. تاڽ كداي اڤ يڠ اد سكارڠ."],
+  "รุ่นนี้ที่ลงในเว็บขายแล้วครับ ดูรายละเอียดได้ และถามร้านว่ามีคันแบบนี้อีกไหมได้เลย": ["Model ini di laman web sudah dijual. Lihat butirannya, dan tanya kedai jika ada lagi yang seperti ini.", "This model on the website is sold. You can see its details and ask the shop if there is another like it.", "网站上的这款已售出。您可以查看详情，并向门店咨询是否还有同款。", "موديل اين د لامن ويب سوده دجوال. ليهت بوتيرنڽ، دان تاڽ كداي جك اد لاݢي يڠ سڤرتي اين."],
+});

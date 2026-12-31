@@ -370,3 +370,41 @@ WORDS['ดูรูปและวิดีโอก่อน แล้วมา
 WORDS['ภาพหน้าร้านและรถมือสองของร้าน'] = ['Gambar kedai dan kereta terpakai kami', 'Views of the shop and its used cars', '门店与二手车画面', 'ݢمبر كداي دان كريتا ترڤاكاي كامي'];
 WORDS['เล่นวิดีโอ'] = ['Mainkan video', 'Play video', '播放视频', 'ماءين ۏيديو'];
 WORDS['หยุดวิดีโอ'] = ['Jeda video', 'Pause video', '暂停视频', 'هنتي ۏيديو'];
+
+Object.assign(WORDS, {
+  "สร้อยคอทองคำหนัก 1 สลึง": ["Rantai leher emas seberat 1 salueng (kira-kira 3.8 gram)", "Gold necklace weighing 1 salueng (about 3.8 grams)", "黄金项链 1 沙楞（约 3.8 克）", "رنتاي ليهير امس برت 1 سلوڠ (كيرا-كيرا 3.8 ݢرام)"],
+  "รูปสร้อยคอเป็นภาพประกอบ": ["Gambar rantai leher adalah ilustrasi.", "The necklace picture is an illustration.", "项链图片仅为示意图。", "ݢمبر رنتاي ليهير اداله ايلوستراسي."],
+  "สร้อยคอทองคำ รถกระบะ และมอเตอร์ไซค์ในโปรโมชั่นปีใหม่": ["Rantai leher emas, pikap dan motosikal dalam promosi Tahun Baharu", "A gold necklace, pickup and motorcycle in the New Year offer", "新年优惠中的金项链、皮卡和摩托车", "رنتاي ليهير امس، ڤيكڤ دان موتوسيكل دالم ڤروموسي تاهون بارو"],
+  "คลิปจากร้าน": ["Klip daripada kedai", "Clips from the shop", "门店短视频", "كليڤ دري كداي"],
+  "คลิปที่ {n}": ["Klip {n}", "Clip {n}", "短视频 {n}", "كليڤ {n}"],
+  "ดูคลิปเพิ่มบน Facebook": ["Lagi klip di Facebook", "More clips on Facebook", "在 Facebook 看更多", "لاݢي كليڤ د Facebook"],
+  "ดูรายละเอียด": ["Lihat butiran", "View details", "查看详情", "ليهت بوتيرن"],
+  "ดูรายละเอียด {x} สี{y}": ["Lihat butiran {x}, {y}", "View details of {x}, {y}", "查看详情：{x}，{y}", "ليهت بوتيرن {x}، {y}"],
+  "{x} สี{y}": ["{x}, {y}", "{x}, {y}", "{x}，{y}", "{x}، {y}"],
+  "{n} ซีซี": ["{n} cc", "{n} cc", "{n} cc", "\u2066{n} cc\u2069"],
+  "โฉมปี": ["Generasi", "Generation", "车型年代", "ݢنراسي"],
+  "โฉมปี {n}": ["Generasi {n}", "{n} generation", "{n} 年代款", "ݢنراسي {n}"],
+  "ประเภท": ["Jenis", "Type", "类型", "جنيس"],
+  "รถครอบครัว": ["Motosikal kapcai", "Underbone", "弯梁车", "موتوسيكل كڤچاي"],
+  "มินิไบค์": ["Motosikal mini", "Mini bike", "迷你摩托", "موتوسيكل ميني"],
+  "สกู๊ตเตอร์": ["Skuter", "Scooter", "踏板车", "سكوتر"],
+  "4 สปีด ไม่ใช้คลัตช์มือ": ["4 kelajuan, tanpa klac tangan", "4-speed, no hand clutch", "4 挡，无手离合", "4 كلاجوان، تنڤا كلچ تاڠن"],
+  "4 สปีด ใช้คลัตช์มือ": ["4 kelajuan, klac tangan", "4-speed, hand clutch", "4 挡，手离合", "4 كلاجوان، كلچ تاڠن"],
+  "ตะกร้าหน้า": ["Bakul depan", "Front basket", "前车篮", "باكول دڤن"],
+  "ล้อซี่ลวด": ["Rim jejari", "Spoked wheels", "辐条轮圈", "ريم ججاري"],
+  "ดิสก์เบรกหน้า": ["Brek cakera depan", "Front disc brake", "前碟刹", "بريك چكرا دڤن"],
+  "ดิสก์เบรกหน้าและหลัง": ["Brek cakera depan dan belakang", "Front and rear disc brakes", "前后碟刹", "بريك چكرا دڤن دان بلاكڠ"],
+  "ตาข่ายกันของตกกลางรถ": ["Jaring barang di bahagian tengah", "Luggage net in the centre", "中部置物网", "جاريڠ بارڠ د تڠه"],
+  "ล้อแม็กสีทอง": ["Rim aloi emas", "Gold alloy wheels", "金色铝合金轮圈", "ريم الوي امس"],
+  "โช้คหน้าหัวกลับสีทอง": ["Fork depan terbalik warna emas", "Gold upside-down front fork", "金色倒置前叉", "فورك دڤن تربالق ورنا امس"],
+  "ชิลด์หน้าสีดำ": ["Cermin depan hitam", "Black windscreen", "黑色前风挡", "چرمين دڤن هيتم"],
+  "จุดที่เห็นในรูป": ["Yang kelihatan dalam gambar", "What the photo shows", "图中可见配置", "يڠ كليهتن دالم ݢمبر"],
+  "ซีซี เกียร์ และโฉมปีเป็นข้อมูลตามรุ่น ไม่ใช่ปีจดทะเบียนของคันนี้": ["Kapasiti enjin, gear dan generasi ialah maklumat model, bukan tahun pendaftaran motosikal ini.", "Engine size, gearbox and generation are model information, not this motorcycle’s registration year.", "排量、变速箱和年代为车型资料，并非此车的登记年份。", "كڤاسيتي انجين، ݢير دان ݢنراسي اياله معلومت موديل، بوكن تاهون ڤندفترن موتوسيكل اين."],
+  "หารุ่นแบบนี้": ["Cari model seperti ini", "Find one like this", "想找同款", "چاري موديل سڤرتي اين"],
+  "กลับไปดูจักรยานยนต์": ["Kembali ke motosikal", "Back to motorcycles", "返回摩托车", "كمبالي ك موتوسيكل"],
+  "จักรยานยนต์คันอื่น": ["Motosikal lain", "Other motorcycles", "其他摩托车", "موتوسيكل لاءين"],
+  "สวัสดี อยากได้ {x} สี{y} แบบที่เห็นในเว็บ มีคันแบบนี้ไหม": ["Salam, saya mahu {x}, {y}, seperti di laman web. Ada yang seperti ini?", "Hello, I would like a {x}, {y}, like the one on the website. Do you have one?", "您好，我想要网站上这样的 {x}（{y}），有同款吗？", "سلام، ساي ماهو {x}، {y}، سڤرتي د لامن ويب. اد يڠ سڤرتي اين؟"],
+  "สวัสดี สนใจ {x} สี{y} คันนี้ยังอยู่ไหม": ["Salam, saya berminat dengan {x}, {y}. Masih ada?", "Hello, I am interested in the {x}, {y}. Is it still available?", "您好，我对 {x}（{y}）感兴趣，还在吗？", "سلام، ساي برمينت دڠن {x}، {y}. ماسيه اد؟"],
+});
+WORDS['คลิปก่อนหน้า'] = ['Klip sebelumnya', 'Previous clips', '上一个短视频', 'كليڤ سبلومڽ'];
+WORDS['คลิปถัดไป'] = ['Klip seterusnya', 'Next clips', '下一个短视频', 'كليڤ ستروسڽ'];

@@ -17,6 +17,7 @@ const SHOP = {
   reviews: 'แนะนำ 100% จาก 6 รีวิวบน Facebook', // ตัวเลขจากเพจ อัปเดตเองเมื่อเปลี่ยน
   hours: '',     // เวลาเปิดปิด
   years: 6,      // ประสบการณ์มากกว่ากี่ปี
+  greeting: '',  // ไฟล์เสียงทักทายของน้องนิ้วโป้ง เช่น 'salam.mp3' ถ้าว่างจะใช้เสียงอ่านของเครื่องลูกค้า
   company: 'บริษัท ชัยโรจน์ ยูสด์คาร์ จำกัด',
 };
 
@@ -28,15 +29,13 @@ const PROMO = {
   show: true,
   title: 'โปรส่งท้ายปีเก่า\nต้อนรับปีใหม่',
   detail: 'ซื้อรถยนต์มือสองคันที่ร่วมรายการ เลือกรับโปรโมชั่นจากร้าน',
-  gifts: ['มอเตอร์ไซค์ 1 คัน พร้อมเล่มทะเบียน', 'ทองคำหนัก 1 สลึง', 'เงินช่วยเหลือสูงสุด 30,000 บาท'],
+  gifts: ['มอเตอร์ไซค์ 1 คัน พร้อมเล่มทะเบียน', 'สร้อยคอทองคำหนัก 1 สลึง', 'เงินช่วยเหลือสูงสุด 30,000 บาท'],
   extra: 'รถบางคันมีราคาพิเศษ',
   terms: 'เฉพาะรถที่ร่วมรายการ ของแถมมีจำนวนจำกัด จนกว่าของแถมจะหมด สอบถามเงื่อนไขกับร้านก่อนจอง',
   photo: 'promo-cars.webp',
 };
 // รถที่ร่วมรายการแถมมอเตอร์ไซค์ ให้ใส่ promo: true ในรถคันนั้น
 
-// วิดีโอจาก Facebook ใส่ลิงก์เพิ่มได้ ใส่ title เป็นชื่อคลิปได้
-// ลิงก์เต็มแบบ https://www.facebook.com/reel/ตัวเลข จะเล่นในหน้าเว็บได้เลย ลิงก์แบบ /share/ จะเป็นปุ่มเปิดไป Facebook
 // ภาพลูกค้ารับรถ ลงเฉพาะรูปที่ลูกค้าอนุญาตแล้ว ถ้าว่างไว้ ส่วนนี้จะไม่แสดง
 const THANKS = [
   { photo: 'reviews/1.jpg', label: 'ส่งมอบรถถึงบ้าน' },
@@ -57,18 +56,43 @@ const THANKS = [
   { photo: 'reviews/5.jpg', label: 'ขอบคุณลูกค้า' },
 ];
 
-// จักรยานยนต์ที่ขายแล้ว แสดงเป็นตัวอย่างพร้อมป้าย ขายแล้ว
-const SOLD_BIKES = [
-  { name: 'Honda Wave', color: 'แดงดำ', photo: 'bikes/wave-red.jpg' },
-  { name: 'Honda Wave', color: 'ขาวน้ำเงิน', photo: 'bikes/wave-blue.jpg' },
-  { name: 'Honda MSX', color: 'ดำ ล้อทอง', photo: 'bikes/msx-black.jpg' },
-  { name: 'Honda PCX', color: 'แดง ล้อทอง', photo: 'bikes/pcx-red.jpg' },
+// จักรยานยนต์ หนึ่งคันคือหนึ่งก้อน { ... } เหมือนรายการรถยนต์
+// คันที่ยังขายอยู่ให้ sold: false แล้วใส่ price, model (ปีรถ), km ถ้ามี ช่องที่เว้นว่างจะไม่แสดง
+// years คือช่วงปีที่รุ่นโฉมนี้ขายในไทย ไม่ใช่ปีจดทะเบียนของคันนั้น
+const BIKES = [
+  {
+    id: 'wave-red', name: 'Honda Wave110i', type: 'รถครอบครัว', cc: '110', gear: '4 สปีด ไม่ใช้คลัตช์มือ',
+    color: 'แดงดำ', model: '', years: '', km: '', price: '',
+    points: ['ตะกร้าหน้า', 'ล้อซี่ลวด', 'ดิสก์เบรกหน้า'],
+    sold: true, photos: ['bikes/wave-red.jpg'],
+  },
+  {
+    id: 'wave-blue', name: 'Honda Wave110i', type: 'รถครอบครัว', cc: '110', gear: '4 สปีด ไม่ใช้คลัตช์มือ',
+    color: 'ขาวน้ำเงิน', model: '', years: '', km: '', price: '',
+    points: ['ตะกร้าหน้า', 'ตาข่ายกันของตกกลางรถ', 'ล้อซี่ลวด', 'ดิสก์เบรกหน้า'],
+    sold: true, photos: ['bikes/wave-blue.jpg'],
+  },
+  {
+    id: 'msx-black', name: 'Honda MSX125', type: 'มินิไบค์', cc: '125', gear: '4 สปีด ใช้คลัตช์มือ',
+    color: 'ดำ ล้อทอง', model: '', years: '2013–2015', km: '', price: '',
+    points: ['ล้อแม็กสีทอง', 'โช้คหน้าหัวกลับสีทอง', 'ดิสก์เบรกหน้าและหลัง'],
+    sold: true, photos: ['bikes/msx-black.jpg'],
+  },
+  {
+    id: 'pcx-red', name: 'Honda PCX150', type: 'สกู๊ตเตอร์', cc: '150', gear: 'อัตโนมัติ',
+    color: 'แดง ล้อทอง', model: '', years: '2018–2020', km: '', price: '',
+    points: ['ล้อแม็กสีทอง', 'ดิสก์เบรกหน้า', 'ชิลด์หน้าสีดำ'],
+    sold: true, photos: ['bikes/pcx-red.jpg'],
+  },
 ];
 
+// คลิปจาก Facebook เพิ่มคลิปใหม่ได้โดยใส่ลิงก์ reel อีกบรรทัด จะเล่นในหน้าเว็บได้เลย ใส่ title เป็นชื่อคลิปได้
 const VIDEOS = [
-  { url: 'https://www.facebook.com/share/r/19uJA2VyRn/', title: '' },
-  { url: 'https://www.facebook.com/share/r/1ARWEHMAgD/', title: '' },
-  { url: 'https://www.facebook.com/share/r/1GHpqe4x8e/', title: '' },
+  { url: 'https://www.facebook.com/reel/1012748541882792/', title: '' },
+  { url: 'https://www.facebook.com/reel/1566612075154650/', title: '' },
+  { url: 'https://www.facebook.com/reel/2190749841508756/', title: '' },
+  { url: 'https://www.facebook.com/reel/1008752898904108/', title: '' },
+  { url: 'https://www.facebook.com/reel/1039889855342028/', title: '' },
 ];
 
 // รถหนึ่งคันคือหนึ่งก้อน { ... } คั่นแต่ละคันด้วยจุลภาค
