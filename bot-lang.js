@@ -1,9 +1,9 @@
 // คำแปลของน้องนิ้วโป้ง เรียงเหมือน lang.js
 Object.assign(WORDS, {
-  "ถามน้องนิ้วโป้ง": ["Tanya Nong Niu Pong", "Ask Nong Niu Pong", "问问小拇指", "تاڽ نوڠ نيو ڤوڠ"],
-  "เปิดน้องนิ้วโป้ง ผู้ช่วยตอบอัตโนมัติ": ["Buka Nong Niu Pong, pembantu automatik", "Open Nong Niu Pong, the automatic assistant", "打开小拇指自动应答助手", "بوك نوڠ نيو ڤوڠ، ڤمبنتو اوتوماتيك"],
-  "น้องนิ้วโป้ง ผู้ช่วยตอบอัตโนมัติ": ["Nong Niu Pong, pembantu automatik", "Nong Niu Pong, automatic assistant", "小拇指，自动应答助手", "نوڠ نيو ڤوڠ، ڤمبنتو اوتوماتيك"],
-  "น้องนิ้วโป้ง": ["Nong Niu Pong", "Nong Niu Pong", "小拇指", "نوڠ نيو ڤوڠ"],
+  "ถามน้องนิ้วโป้ง": ["Tanya Nong Niu Pong", "Ask Nong Niu Pong", "问问大拇指", "تاڽ نوڠ نيو ڤوڠ"],
+  "เปิดน้องนิ้วโป้ง ผู้ช่วยตอบอัตโนมัติ": ["Buka Nong Niu Pong, pembantu automatik", "Open Nong Niu Pong, the automatic assistant", "打开大拇指自动应答助手", "بوك نوڠ نيو ڤوڠ، ڤمبنتو اوتوماتيك"],
+  "น้องนิ้วโป้ง ผู้ช่วยตอบอัตโนมัติ": ["Nong Niu Pong, pembantu automatik", "Nong Niu Pong, automatic assistant", "大拇指，自动应答助手", "نوڠ نيو ڤوڠ، ڤمبنتو اوتوماتيك"],
+  "น้องนิ้วโป้ง": ["Nong Niu Pong", "Nong Niu Pong", "大拇指", "نوڠ نيو ڤوڠ"],
   "ผู้ช่วยตอบอัตโนมัติ": ["Pembantu jawapan automatik", "Automatic assistant", "自动应答助手", "ڤمبنتو جواڤن اوتوماتيك"],
   "บทสนทนา": ["Perbualan", "Conversation", "对话", "ڤربوالن"],
   "ส่ง": ["Hantar", "Send", "发送", "هنتر"],
@@ -27,7 +27,7 @@ Object.assign(WORDS, {
   "โปรโมชั่น": ["Promosi", "Promotion", "优惠", "ڤروموسي"],
   "จักรยานยนต์": ["Motosikal", "Motorcycles", "摩托车", "موتوسيكل"],
   "ที่อยู่ร้าน": ["Alamat kedai", "Shop address", "门店地址", "علامت كداي"],
-  "สวัสดีครับ ผมน้องนิ้วโป้ง ระบบตอบอัตโนมัติของร้าน ตอบจากข้อมูลบนเว็บนี้ เรื่องไหนไม่รู้จะส่งต่อให้ร้านครับ": ["Salam! Saya Nong Niu Pong, sistem jawapan automatik kedai. Saya menjawab daripada maklumat di laman ini. Jika tidak tahu, saya rujuk kepada kedai.", "Hello! I am Nong Niu Pong, the shop's automatic assistant. I answer from the information on this website and pass you to the shop when I do not know.", "您好！我是门店的自动应答助手“小拇指”。我根据本网站的信息回答，不知道的会转给门店。", "السلام عليكم! ساي نوڠ نيو ڤوڠ، سيستم جواڤن اوتوماتيك كداي. ساي منجواب دري معلومت د لامن اين. جك تيدق تاهو، ساي روجوق كڤد كداي."],
+  "สวัสดีครับ ผมน้องนิ้วโป้ง ระบบตอบอัตโนมัติของร้าน ตอบจากข้อมูลบนเว็บนี้ เรื่องไหนไม่รู้จะส่งต่อให้ร้านครับ": ["Salam! Saya Nong Niu Pong, sistem jawapan automatik kedai. Saya menjawab daripada maklumat di laman ini. Jika tidak tahu, saya rujuk kepada kedai.", "Hello! I am Nong Niu Pong, the shop's automatic assistant. I answer from the information on this website and pass you to the shop when I do not know.", "您好！我是门店的自动应答助手“大拇指”。我根据本网站的信息回答，不知道的会转给门店。", "السلام عليكم! ساي نوڠ نيو ڤوڠ، سيستم جواڤن اوتوماتيك كداي. ساي منجواب دري معلومت د لامن اين. جك تيدق تاهو، ساي روجوق كڤد كداي."],
   "ตอนนี้มีโปรสำหรับรถที่ร่วมรายการ เลือกรับมอเตอร์ไซค์ ทองคำ หรือเงินช่วยเหลือได้ตามเงื่อนไข ของแถมมีจำนวนจำกัด ถามร้านก่อนจองนะครับ": ["Ada promosi untuk kereta terpilih: motosikal, emas atau bantuan wang mengikut syarat. Hadiah terhad, tanya kedai sebelum menempah.", "There is an offer on participating cars: a motorcycle, gold or cash help, subject to conditions. Gifts are limited, so ask the shop before booking.", "参与活动的车辆可按条件选择摩托车、黄金或现金补助。赠品有限，预订前请咨询门店。", "اد ڤروموسي اونتوق كريتا ترڤيليه: موتوسيكل، امس اتاو بنتوان واڠ مڠيكوت شرط. هديه ترحد، تاڽ كداي سبلوم منمڤه."],
   "ตอนนี้ยังไม่มีโปรโมชั่นบนเว็บ ถามร้านโดยตรงได้ครับ": ["Tiada promosi di laman ini sekarang. Sila tanya kedai.", "There is no promotion on the website right now. Please ask the shop.", "网站目前没有优惠活动，请直接咨询门店。", "تياد ڤروموسي د لامن اين سكارڠ. سيلا تاڽ كداي."],
   "ร้านขายจักรยานยนต์มือสองด้วย แต่รุ่นและราคายังไม่ได้ลงในเว็บ ถามร้านว่าตอนนี้มีคันไหนได้เลยครับ": ["Kedai juga menjual motosikal terpakai, tetapi model dan harga belum ada di laman ini. Tanya kedai apa yang ada sekarang.", "The shop also sells used motorcycles, but models and prices are not on the website yet. Ask what is available now.", "本店也出售二手摩托车，但车型和价格尚未上网，请咨询门店现有车辆。", "كداي جوݢ منجوال موتوسيكل ترڤاكاي، تتاڤي موديل دان هرݢ بلوم اد د لامن اين. تاڽ كداي اڤ يڠ اد سكارڠ."],
@@ -46,7 +46,7 @@ Object.assign(WORDS, {
   "ร้านมีประสบการณ์มากกว่า {n} ปี ดำเนินงานโดย {x} ดูรูปลูกค้าและรีวิวได้ครับ": ["Kedai mempunyai lebih {n} tahun pengalaman, dikendalikan oleh {x}. Lihat gambar pelanggan dan ulasan.", "The shop has more than {n} years of experience and is run by {x}. See customer photos and reviews.", "本店拥有超过 {n} 年经验，由 {x} 经营。可查看客户照片和评价。", "كداي ممڤوڽاءي لبيه {n} تاهون ڤڠالمن، دكنداليكن اوليه {x}. ليهت ݢمبر ڤلڠݢن دان اولسن."],
   "ในหน้าความรู้มีวิธีเลือกรถ เช็กสภาพ ดูแลตามรอบ และความหมายของไฟเตือนครับ": ["Halaman panduan menerangkan cara memilih, menyemak, menjaga kereta dan maksud lampu amaran.", "The guide covers choosing, checking and caring for a car, and what warning lights mean.", "指南页介绍选车、验车、定期保养和警示灯含义。", "هلامن ڤندوان منرڠكن چارا ممليه، مڽمق، منجاݢ كريتا دان مقصود لمڤو امرن."],
   "คุยกับร้านได้ทางโทรศัพท์หรือ Messenger ครับ": ["Hubungi kedai melalui telefon atau Messenger.", "You can reach the shop by phone or Messenger.", "可通过电话或 Messenger 联系门店。", "هوبوڠي كداي ملالوءي تليفون اتاو Messenger."],
-  "ผมคือน้องนิ้วโป้ง เป็นระบบตอบอัตโนมัติ ไม่ใช่คนครับ ตอบได้เฉพาะข้อมูลที่ร้านลงไว้ในเว็บนี้": ["Saya Nong Niu Pong, sistem automatik, bukan manusia. Saya hanya menjawab daripada maklumat yang diletakkan kedai di laman ini.", "I am Nong Niu Pong, an automatic system, not a person. I can only answer from what the shop has put on this website.", "我是“小拇指”，是自动系统，不是真人。只能根据门店在本网站发布的信息回答。", "ساي نوڠ نيو ڤوڠ، سيستم اوتوماتيك، بوكن ماءنسي. ساي هاڽ منجواب دري معلومت يڠ دلتق كداي د لامن اين."],
+  "ผมคือน้องนิ้วโป้ง เป็นระบบตอบอัตโนมัติ ไม่ใช่คนครับ ตอบได้เฉพาะข้อมูลที่ร้านลงไว้ในเว็บนี้": ["Saya Nong Niu Pong, sistem automatik, bukan manusia. Saya hanya menjawab daripada maklumat yang diletakkan kedai di laman ini.", "I am Nong Niu Pong, an automatic system, not a person. I can only answer from what the shop has put on this website.", "我是“大拇指”，是自动系统，不是真人。只能根据门店在本网站发布的信息回答。", "ساي نوڠ نيو ڤوڠ، سيستم اوتوماتيك، بوكن ماءنسي. ساي هاڽ منجواب دري معلومت يڠ دلتق كداي د لامن اين."],
   "ยินดีครับ ถ้าอยากรู้เรื่องไหนเพิ่ม พิมพ์ถามได้เลย": ["Sama-sama. Jika ada soalan lain, taip sahaja.", "You are welcome. If you have another question, just type it.", "不客气，还有问题请直接输入。", "سام-سام. جك اد سوءالن لاين، تاءيڤ سهاج."],
   "ดูรถที่มีตอนนี้": ["Lihat kereta yang ada", "See cars for sale", "查看在售车辆", "ليهت كريتا يڠ اد"],
   "คันนี้ในเว็บไม่ได้ระบุประกันไว้ ถามร้านก่อนนะครับ": ["Laman ini tidak menyatakan waranti untuk kereta ini. Sila tanya kedai dahulu.", "The website does not state a warranty for this car. Please ask the shop first.", "网站未注明此车的保修，请先咨询门店。", "لامن اين تيدق مڽاتاكن جامينن اونتوق كريتا اين. سيلا تاڽ كداي دهولو."],
@@ -55,7 +55,7 @@ Object.assign(WORDS, {
 
 Object.assign(WORDS, {
   "สลามมาเลกุม": ["Assalamualaikum", "Assalamualaikum", "Assalamualaikum", "السلام عليكم"],
-  "สวัสดีครับ หารถแบบไหนอยู่ครับ ผมน้องนิ้วโป้ง ระบบตอบอัตโนมัติของร้าน": ["Selamat datang! Cari kereta yang bagaimana? Saya Nong Niu Pong, sistem jawapan automatik kedai.", "Welcome! What kind of car are you looking for? I am Nong Niu Pong, the shop’s automatic assistant.", "您好！想找什么样的车？我是小拇指，本店的自动应答系统。", "سلامت داتڠ! چاري كريتا يڠ باݢايمان؟ ساي نوڠ نيو ڤوڠ، سيستم جواڤن اوتوماتيك كداي."],
+  "สวัสดีครับ หารถแบบไหนอยู่ครับ ผมน้องนิ้วโป้ง ระบบตอบอัตโนมัติของร้าน": ["Selamat datang! Cari kereta yang bagaimana? Saya Nong Niu Pong, sistem jawapan automatik kedai.", "Welcome! What kind of car are you looking for? I am Nong Niu Pong, the shop’s automatic assistant.", "您好！想找什么样的车？我是大拇指，本店的自动应答系统。", "سلامت داتڠ! چاري كريتا يڠ باݢايمان؟ ساي نوڠ نيو ڤوڠ، سيستم جواڤن اوتوماتيك كداي."],
   "เปิดเสียงทักทาย": ["Hidupkan suara salam", "Turn greeting sound on", "开启问候声音", "هيدوڤكن سوارا سلام"],
   "ปิดเสียงทักทาย": ["Matikan suara salam", "Turn greeting sound off", "关闭问候声音", "ماتيكن سوارا سلام"],
   "จักรยานยนต์ที่ลงขายในเว็บตอนนี้มีตามนี้ครับ": ["Ini motosikal yang dijual di laman ini sekarang.", "These motorcycles are for sale on the website now.", "网站目前在售的摩托车如下。", "اين موتوسيكل يڠ دجوال د لامن اين سكارڠ."],
@@ -65,4 +65,8 @@ Object.assign(WORDS, {
 
 Object.assign(WORDS, {
   "มาต่อ พ.ร.บ. อย่างเดียวที่ร้านได้ ทั้งรถยนต์และมอเตอร์ไซค์ เตรียมเล่มทะเบียนและบัตรประชาชนเจ้าของรถ ส่วนราคาถามร้านก่อนได้ครับ": ["Anda boleh datang untuk insurans wajib sahaja, bagi kereta atau motosikal. Bawa buku pendaftaran dan kad pengenalan pemilik. Tanya harga kepada kedai dahulu.", "You can come just for compulsory insurance, for a car or a motorcycle. Bring the registration book and the owner’s ID card, and ask the shop for the price first.", "可以只来办理强制保险，汽车和摩托车均可。请准备登记册和车主身份证，价格可先咨询门店。", "اندا بوليه داتڠ اونتوق اينسورنس واجب سهاج، باݢي كريتا اتاو موتوسيكل. باوا بوكو ڤندفترن دان كد ڤڠنلن ڤميليق. تاڽ هرݢ كڤد كداي دهولو."],
+});
+Object.assign(WORDS, {
+  "มีวิดีโอหน้าร้านและคลิปจากเพจ Facebook ของร้าน กดดูได้เลยครับ": ["Ada video kedai dan klip dari halaman Facebook kami. Tekan untuk tonton.", "There is a video of the shop and clips from our Facebook page. Tap to watch.", "这里有门店视频和我们 Facebook 主页的短片，点击即可观看。", "اد ۏيديو كداي دان كليڤ دري هالمن Facebook كامي. تكن اونتوق تونتون."],
+  "ดูวิดีโอของร้าน": ["Tonton video kedai", "Watch the shop videos", "观看门店视频", "تونتون ۏيديو كداي"],
 });

@@ -27,9 +27,10 @@ function budget(q) {
 
 /* เรื่องที่ตอบได้ เรียงจากเฉพาะเจาะจงไปกว้าง: [คำที่จับ, คำตอบ, ปุ่ม] */
 const B = {
-  loan:['คำนวณไฟแนนซ์', '#finance'], promo:['ดูรถที่ร่วมรายการ', '#promo'], docs:['เอกสารสำหรับโอนรถ', 'service.html#docs'], reg:['งานทะเบียนรถ', 'service.html#registry'], prb:['ต่อ พ.ร.บ.', 'prb.html'], guide:['ความรู้เรื่องรถ', 'guide.html'], free:['ของแจกฟรี', 'free.html'], all:['ดูรถที่มีตอนนี้', '#cars'], moto:['จักรยานยนต์มือสอง', '#moto'],
+  loan:['คำนวณไฟแนนซ์', '#finance'], promo:['ดูรถที่ร่วมรายการ', '#promo'], docs:['เอกสารสำหรับโอนรถ', 'service.html#docs'], reg:['งานทะเบียนรถ', 'service.html#registry'], prb:['ต่อ พ.ร.บ.', 'prb.html'], guide:['ความรู้เรื่องรถ', 'guide.html'], free:['ของแจกฟรี', 'free.html'], all:['ดูรถที่มีตอนนี้', '#cars'], moto:['จักรยานยนต์มือสอง', '#moto'], video:['ดูวิดีโอของร้าน', '#videos'],
 };
 const TOPICS = [
+  [/วิดีโอ|วีดีโอ|วิดิโอ|คลิป|video|clip|视频|ۏيديو/, () => ['มีวิดีโอหน้าร้านและคลิปจากเพจ Facebook ของร้าน กดดูได้เลยครับ', ['video']]],
   [/ปฏิทิน|ปฎิทิน|แจกฟรี|ดาวน์โหลด|calendar|download|kalendar|muat turun|日历|下载|كلندر/, () => ['มีไฟล์แจกฟรี ทั้งปฏิทิน 2570 คู่มือดูแลรถ และใบเช็กรถมือสอง ดาวน์โหลดได้เลยครับ', ['free']]],
   [/โปร|แถม|ส่วนลด|promo|offer|gift|hadiah|优惠|赠|ڤروموسي/, () => PROMO.show ? ['ตอนนี้มีโปรสำหรับรถที่ร่วมรายการ เลือกรับมอเตอร์ไซค์ ทองคำ หรือเงินช่วยเหลือได้ตามเงื่อนไข ของแถมมีจำนวนจำกัด ถามร้านก่อนจองนะครับ', ['promo', 'ask']] : ['ตอนนี้ยังไม่มีโปรโมชั่นบนเว็บ ถามร้านโดยตรงได้ครับ', ['ask']]],
   [/มอเตอร์ไซ|มอไซ|จักรยานยนต์|motorcycle|motorbike|motosikal|摩托|موتوسيكل/, () => { const on = BIKES.filter(b => !b.sold); return on.length ? ['จักรยานยนต์ที่ลงขายในเว็บตอนนี้มีตามนี้ครับ', ['moto', 'ask', 'call'], on] : ['ร้านขายจักรยานยนต์มือสองด้วย คันที่ลงในเว็บขายแล้วทุกคัน ถามร้านว่าตอนนี้มีคันไหนได้เลยครับ', ['ask', 'call', 'moto'], BIKES]; }],
@@ -147,43 +148,27 @@ const menu = () => { const b = el('button', 'หารถตามงบ'); b.ty
   return row([b, quick('รถราคาถูกที่สุด', {}, 'ถูกที่สุด'), quick('ไฟแนนซ์', {}, 'ไฟแนนซ์'), PROMO.show && quick('โปรโมชั่น', {}, 'โปร'), quick('จักรยานยนต์', {}, 'จักรยานยนต์'), quick('ต่อ พ.ร.บ.', {}, 'พ.ร.บ.'), quick('งานทะเบียนรถ', {}, 'ทะเบียน'), quick('ที่อยู่ร้าน', {}, 'ที่อยู่')]); };
 function ask(q, shown) { put(1, shown || q); answer(q); }
 
-/* คำทักทายตอนกดเปิดครั้งแรกของการเข้าเว็บ ใช้ไฟล์เสียงใน SHOP.greeting ถ้ามี ไม่มีก็ใช้เสียงอ่านของเครื่อง ถ้าเครื่องไม่มีเสียงที่เข้ากันจะขึ้นแค่ข้อความ */
-const synth = window.speechSynthesis, store = (s, k, v) => { try { if (v === undefined) return s().getItem(k); s().setItem(k, v); } catch {} };
-const local = () => localStorage, visit = () => sessionStorage;
-const SALAM = { th:['th', 'สลามมาเลกุม'], ms:['ms', 'Assalamualaikum'], id:['id', 'Assalamualaikum'], ar:['ar', 'السلام عليكم'] };
-const ORDER = { th:['th'], ms:['ms', 'id', 'ar'] };
+/* คำทักทายตอนกดเปิด ใช้ไฟล์เสียงใน SHOP.greeting ถ้ามี ไม่มีก็ใช้เสียงน้องใน voice/ */
+const store = (s, k, v) => { try { if (v === undefined) return s().getItem(k); s().setItem(k, v); } catch {} };
+const local = () => localStorage;
 let quiet = store(local, 'mute') === '1', sound = null;
-const hush = () => { if (sound) sound.pause(); if (synth) synth.cancel(); };
+const hush = () => { if (sound) sound.pause(); };
 function tone() { mute.setAttribute('aria-pressed', quiet); keep(mute, 'aria-label', quiet ? 'เปิดเสียงทักทาย' : 'ปิดเสียงทักทาย'); }
 mute.type = 'button'; mute.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg>';
 mute.onclick = () => { quiet = !quiet; store(local, 'mute', quiet ? 1 : 0); tone(); if (quiet) hush(); };
 tone();
 function salam() {
   dispatchEvent(new Event('bot-open'));
-  if (quiet || store(visit, 'salam')) return;
-  store(visit, 'salam', 1);
-  if (SHOP.greeting) { sound = new Audio(SHOP.greeting); sound.play().catch(() => {}); return; }
-  if (!synth) return;
-  const go = () => {
-    const all = synth.getVoices();
-    for (const k of ORDER[lang] || ['ar', 'ms', 'id']) {
-      const v = all.find(x => x.lang.toLowerCase().split(/[-_]/)[0] === k);
-      if (!v) continue;
-      const u = new SpeechSynthesisUtterance(SALAM[k][1]);
-      Object.assign(u, { voice:v, lang:v.lang, pitch:1.3, rate:.95 });
-      sound = null; synth.speak(u);
-      return;
-    }
-  };
-  if (synth.getVoices().length) go(); else synth.addEventListener('voiceschanged', () => { if (!quiet && !box.hidden) go(); }, { once:true });
+  if (quiet) return;
+  hush(); sound = new Audio(SHOP.greeting || (lang === 'th' ? 'voice/salam-th.mp3' : 'voice/salam.mp3'));
+  sound.play().catch(() => {});
 }
-if (synth) synth.getVoices();
 
 let started = false;
 function open(on) {
   box.hidden = !on; btn.setAttribute('aria-expanded', on); document.body.classList.toggle('bot-on', on);
   if (on) {
-    if (!started) { started = true; put(0, 'สลามมาเลกุม'); put(0, 'สวัสดีครับ หารถแบบไหนอยู่ครับ ผมน้องนิ้วโป้ง ระบบตอบอัตโนมัติของร้าน', {}, [menu()]); log.scrollTop = 0; }
+    if (!started) { started = true; const hi = el('div', '', 'bot-hi'), say2 = el('div'); hi.innerHTML = FACE; say2.append(el('strong', 'สลามมาเลกุม'), el('p', 'สวัสดีครับ หารถแบบไหนอยู่ครับ ผมน้องนิ้วโป้ง ระบบตอบอัตโนมัติของร้าน')); hi.append(say2); log.append(hi); put(0, '', {}, [menu()]); log.scrollTop = 0; }
     salam();
     btn.classList.add('seen'); try { localStorage.setItem('bot', 1); } catch {}
     (matchMedia('(pointer:fine)').matches ? input : shut).focus({ preventScroll:true });

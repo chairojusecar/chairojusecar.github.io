@@ -6,6 +6,8 @@ https://chairojusecar.github.io/
 - แผนที่ใช้ช่อง `location` ของ `shop.js` ใส่พิกัดจะแม่นกว่าใส่ที่อยู่
 - รูปรถให้อัปโหลดไว้ในโฟลเดอร์ `cars/`
 - วิดีโอเพิ่มได้ที่ `VIDEOS` ใน `shop.js`
+- เสียงน้องนิ้วโป้งใน `voice/` สร้างด้วย Kokoro-82M (Apache 2.0) เปลี่ยนเป็นเสียงอื่นได้ที่ `greeting` ใน `shop.js`
+- ดนตรีในวิดีโอแต่งด้วย `tools/music.py` ไม่ใช้เพลงของคนอื่น
 - ฟอนต์ Anuphan Kanit และ Noto Sans Arabic ใช้สัญญาอนุญาต SIL Open Font License
 - รถแต่ละคันมีลิงก์ของตัวเอง เช่น `#car-yaris-2015` ส่งให้ลูกค้าได้
 

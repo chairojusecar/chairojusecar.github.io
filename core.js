@@ -15,7 +15,7 @@ const t = (s, vars = {}, l = lang) => word(s, l).replace(/\{(\w)\}/g, (m, k) => 
 function keep(obj, name, s, vars) {
   if (!memo.has(obj)) memo.set(obj, {});
   memo.get(obj)[name] = [s, vars];
-  if (name === 'text') obj.data = t(s, vars); else obj.setAttribute(name, t(s, vars));
+  if (name === 'text') obj.data = t(s, vars).replace(/ยูสด์คาร์/g, 'ยู\u2060สด์\u2060คาร์'); else obj.setAttribute(name, t(s, vars));
 }
 function say(e, s, vars) { const n = document.createTextNode(''); e.replaceChildren(n); keep(n, 'text', String(s), vars); }
 /* ลิงก์ Messenger พร้อมข้อความ ภาษาอื่นจะมีภาษาไทยต่อท้ายให้ร้านอ่าน */

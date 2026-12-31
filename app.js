@@ -93,7 +93,7 @@ const specs = list => {
   return ul;
 };
 const priceEl = (tag, c, cls) => el(tag, c.sold ? 'ขายแล้ว' : c.price ? '{n} บาท' : 'สอบถามราคา', cls, { n:c.price });
-const photo = (src, alt) => Object.assign(el('img', '', 'ph'), { src, alt, width:1280, height:720 });
+const photo = (src, alt, lazy) => Object.assign(el('img', '', 'ph'), lazy ? { loading:'lazy' } : {}, { src, alt, width:1280, height:720 });
 
 if (CARS.length) {
   const ul = el('ul', '', CARS.length < 3 ? 'list few' : 'list');
@@ -102,7 +102,7 @@ if (CARS.length) {
     const pic = link('', '#car-' + c.id, 'pic');
     pic.tabIndex = -1;
     pic.setAttribute('aria-hidden', 'true');
-    pic.append(pics.length ? photo(pics[0], '') : el('div', 'ยังไม่มีรูป', 'ph'));
+    pic.append(pics.length ? photo(pics[0], '', true) : el('div', 'ยังไม่มีรูป', 'ph'));
     if (pics.length > 1) pic.append(el('span', '{n} รูป', 'count', { n:pics.length }));
     if (PROMO.show && c.promo && !c.sold) pic.append(el('span', 'แถมมอเตอร์ไซค์', 'gift'));
     const go = link('ดูรถคันนี้', '#car-' + c.id, 'btn dark');
@@ -386,7 +386,7 @@ function carPage(c) {
     nav.append(el('h2', c.bike ? 'จักรยานยนต์คันอื่น' : 'รถคันอื่น'));
     for (const o of others) {
       const a = link('', hashOf(o)), s = el('span');
-      if (o.photos && o.photos.length) a.append(photo(o.photos[0], ''));
+      if (o.photos && o.photos.length) a.append(photo(o.photos[0], '', true));
       s.append(el('strong', o.name));
       if (o.bike) s.append(el('em', o.color));
       s.append(priceEl('span', o));
@@ -589,9 +589,9 @@ setLang(saved);
 {
   const v = $('film'), b = $('film-btn'), s = $('film-sound'), m = innerWidth <= 900 ? '-m' : '';
   let auto = !matchMedia('(prefers-reduced-motion:reduce)').matches && !navigator.connection?.saveData;
-  v.poster = 'video/shop' + m + '.jpg';
+  v.poster = 'video/shop' + m + '.jpg?v=3';
   const show = () => { b.classList.toggle('on', !v.paused); keep(b, 'aria-label', v.paused ? 'เล่นวิดีโอ' : 'หยุดวิดีโอ'); };
-  const play = () => { if (!v.src) v.src = 'video/shop' + m + '.mp4?v=2'; v.play().catch(() => {}); };
+  const play = () => { if (!v.src) v.src = 'video/shop' + m + '.mp4?v=3'; v.play().catch(() => {}); };
   v.addEventListener('play', show); v.addEventListener('pause', show);
   b.addEventListener('click', () => { auto = v.paused; v.paused ? play() : v.pause(); });
   /* เริ่มแบบเงียบ กดเปิดเสียงเองได้ และเงียบเองเมื่อน้องนิ้วโป้งพูดหรือกดเล่นคลิป Facebook */

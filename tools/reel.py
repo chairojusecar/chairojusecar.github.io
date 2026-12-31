@@ -3,7 +3,7 @@ import cv2,numpy as np,subprocess,os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 FPS,D,X=24,2.5,.55 # วินาทีต่อภาพ และช่วงเปลี่ยนภาพ
 # รูป, จุดเริ่ม (x,y,ซูม), จุดจบ จุดเป็นสัดส่วนของรูป
-S=[('shopfront.webp',(.38,.5,1.0),(.62,.5,1.0)),('cars/dmax-front.jpg',(.5,.5,1.16),(.46,.52,1.0)),('cars/vios-black-front-left.jpg',(.5,.55,1.0),(.45,.55,1.16)),('cars/yaris-side.jpg',(.44,.52,1.12),(.56,.52,1.12)),('bikes/shop.jpg',(.5,.35,1.0),(.52,.62,1.08)),('cars/vios-silver-cabin.jpg',(.5,.5,1.14),(.5,.48,1.0)),('cars/hilander-front.jpg',(.52,.5,1.0),(.48,.52,1.14))]
+S=[('shopfront.webp',(.38,.5,1.0),(.60,.5,1.0)),('cars/yaris-front.jpg',(.47,.5,1.0),(.45,.55,1.07)),('cars/mirage-front-left.jpg',(.52,.58,1.07),(.5,.58,1.0)),('cars/vios-e-front-left.jpg',(.52,.56,1.0),(.52,.58,1.07)),('cars/yaris-grey-front-left.jpg',(.5,.56,1.06),(.5,.56,1.0)),('cars/attrage-front-left.jpg',(.5,.55,1.0),(.47,.55,1.06)),('cars/vios-e-right.jpg',(.5,.55,1.06),(.5,.55,1.0))]
 def make(W,H,out,crf):
     I=[cv2.imread(s[0]) if not s[0].endswith('webp') else cv2.imread(s[0],1) for s in S]
     def shot(i,t):
@@ -22,4 +22,4 @@ def make(W,H,out,crf):
         if f==int(FPS*1.2): cv2.imwrite(out.replace('.mp4','.jpg'),F,[cv2.IMWRITE_JPEG_QUALITY,82])
         p.stdin.write(F.tobytes())
     p.stdin.close();p.wait();print(out,os.path.getsize(out)//1024,'KB',N/FPS,'s')
-make(1280,720,'video/shop.mp4',27);make(640,720,'video/shop-m.mp4',28)
+make(1280,720,'video/shop.mp4',27);make(800,640,'video/shop-m.mp4',28)
