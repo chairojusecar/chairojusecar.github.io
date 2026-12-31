@@ -43,7 +43,7 @@ function page(c) {
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${URL + c.photos[0]}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#121212">
+<meta name="theme-color" content="#14171C">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="icon" href="../icon.png" sizes="192x192" type="image/png">
 <link rel="stylesheet" href="../style.css">

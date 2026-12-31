@@ -1,11 +1,11 @@
 /* น้องนิ้วโป้ง: ผู้ช่วยตอบอัตโนมัติ ตอบจากข้อมูลใน shop.js เท่านั้น ทำงานในเครื่องลูกค้า ไม่ส่งข้อความไปที่ไหน */
 (() => {
-const FACE = `<svg viewBox="0 0 96 104" aria-hidden="true"><g stroke="#121212" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
-<path d="M23 86h49v12a4 4 0 0 1-4 4H27a4 4 0 0 1-4-4z" fill="#121212"/><path d="M26 94h43" stroke="#CF0A1D" stroke-width="5"/>
-<path d="M17 58c0-7 3-11 8-15 7-6 9-14 8-27C32 8 37 3 43 4c8 1 11 9 11 18 0 6-1 10-3 14h22a9 9 0 0 1 6 15 9 9 0 0 1 3 14 9 9 0 0 1-3 13c1 6-3 11-9 11H36c-11 0-19-8-19-19z" fill="#FFC60A"/>
+const FACE = `<svg viewBox="0 0 96 104" aria-hidden="true"><g stroke="#14171C" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M23 86h49v12a4 4 0 0 1-4 4H27a4 4 0 0 1-4-4z" fill="#14171C"/><path d="M26 94h43" stroke="#C8102E" stroke-width="5"/>
+<path d="M17 58c0-7 3-11 8-15 7-6 9-14 8-27C32 8 37 3 43 4c8 1 11 9 11 18 0 6-1 10-3 14h22a9 9 0 0 1 6 15 9 9 0 0 1 3 14 9 9 0 0 1-3 13c1 6-3 11-9 11H36c-11 0-19-8-19-19z" fill="#FFC425"/>
 <path d="M79 51h-7M82 65h-8M79 78h-6" fill="none"/><path d="M39 11c2-1 5-1 6 1" stroke="#fff" fill="none"/></g>
-<g class="eyes" fill="#121212"><ellipse cx="35" cy="58" rx="3.6" ry="5"/><ellipse cx="55" cy="58" rx="3.6" ry="5"/><circle cx="36.3" cy="56" r="1.3" fill="#fff"/><circle cx="56.3" cy="56" r="1.3" fill="#fff"/></g>
-<path d="M37 68c4 8 12 8 16 0z" fill="#CF0A1D" stroke="#121212" stroke-width="2.5" stroke-linejoin="round"/><g fill="#FF7A3C" opacity=".6"><circle cx="27" cy="67" r="3.5"/><circle cx="63" cy="67" r="3.5"/></g></svg>`;
+<g class="eyes" fill="#14171C"><ellipse cx="35" cy="58" rx="3.6" ry="5"/><ellipse cx="55" cy="58" rx="3.6" ry="5"/><circle cx="36.3" cy="56" r="1.3" fill="#fff"/><circle cx="56.3" cy="56" r="1.3" fill="#fff"/></g>
+<path d="M37 68c4 8 12 8 16 0z" fill="#C8102E" stroke="#14171C" stroke-width="2.5" stroke-linejoin="round"/><g fill="#FF7A3C" opacity=".6"><circle cx="27" cy="67" r="3.5"/><circle cx="63" cy="67" r="3.5"/></g></svg>`;
 const home = !!$('home'), num = c => +String(c.price || '').replace(/\D/g, ''), stock = CARS.filter(c => !c.sold);
 
 /* ชื่อรุ่นและคำที่ลูกค้าพิมพ์ */
