@@ -40,12 +40,29 @@ const PROMO = {
 // ภาพลูกค้ารับรถ ลงเฉพาะรูปที่ลูกค้าอนุญาตแล้ว ถ้าว่างไว้ ส่วนนี้จะไม่แสดง
 const THANKS = [
   { photo: 'reviews/1.jpg', label: 'ส่งมอบรถถึงบ้าน' },
-  { photo: 'reviews/2.jpg', label: 'ปิดการขายเงินสด' },
+  { photo: 'reviews/14.jpg', label: 'ขอบคุณลูกค้า' },
   { photo: 'reviews/3.jpg', label: 'ขอบคุณลูกค้า' },
+  { photo: 'reviews/16.jpg', label: 'ขอบคุณลูกค้า' },
   { photo: 'reviews/4.jpg', label: 'จองเงินสด' },
-  { photo: 'reviews/5.jpg', label: 'ขอบคุณลูกค้า' },
+  { photo: 'reviews/10.jpg', label: 'ขอบคุณลูกค้า' },
   { photo: 'reviews/6.jpg', label: 'ขอบคุณลูกค้า' },
+  { photo: 'reviews/2.jpg', label: 'ปิดการขายเงินสด' },
+  { photo: 'reviews/11.jpg', label: 'ขอบคุณลูกค้า' },
   { photo: 'reviews/7.jpg', label: 'ขอบคุณลูกค้า' },
+  { photo: 'reviews/8.jpg', label: 'ขอบคุณลูกค้า' },
+  { photo: 'reviews/12.jpg', label: 'ปิดการขายเงินสด' },
+  { photo: 'reviews/15.jpg', label: 'ขอบคุณลูกค้า' },
+  { photo: 'reviews/13.jpg', label: 'ขอบคุณลูกค้า' },
+  { photo: 'reviews/9.jpg', label: 'ขอบคุณลูกค้า' },
+  { photo: 'reviews/5.jpg', label: 'ขอบคุณลูกค้า' },
+];
+
+// จักรยานยนต์ที่ขายแล้ว แสดงเป็นตัวอย่างพร้อมป้าย ขายแล้ว
+const SOLD_BIKES = [
+  { name: 'Honda Wave', color: 'แดงดำ', photo: 'bikes/wave-red.jpg' },
+  { name: 'Honda Wave', color: 'ขาวน้ำเงิน', photo: 'bikes/wave-blue.jpg' },
+  { name: 'Honda MSX', color: 'ดำ ล้อทอง', photo: 'bikes/msx-black.jpg' },
+  { name: 'Honda PCX', color: 'แดง ล้อทอง', photo: 'bikes/pcx-red.jpg' },
 ];
 
 const VIDEOS = [

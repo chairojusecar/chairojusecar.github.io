@@ -123,7 +123,7 @@ select{font:500 1.0625rem Anuphan,Naskh,'PingFang SC','Microsoft YaHei',sans-ser
 .msg{background:#fff;border:1px solid var(--line);padding:12px 18px;border-radius:6px;max-width:40ch;line-height:1.55}
 .send .btn{flex:none}
 
-.stock{padding-block:72px 112px}
+.stock{padding-block:72px 96px}
 .empty{margin-top:10px}
 .empty p{font-size:1.25rem;margin-bottom:16px;max-width:46ch}
 .ph{display:grid;place-items:center;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--pale);color:var(--soft);border-radius:6px}
@@ -340,10 +340,9 @@ footer :focus-visible{outline-color:#fff;box-shadow:none}
 .solo .extra h2{margin-top:32px}.solo .shop-line{margin-top:40px;color:var(--soft)}
 @media(max-width:900px){.solo .top nav{display:flex;position:static;padding:0;width:auto;margin-inline-start:auto}.solo .top nav a:not(.tel){display:none}}
 .solo #carview>h2{margin-top:56px}
-@media(max-width:900px){@media(max-width:375px){.lang select{max-width:112px}.brand svg{width:104px;height:20px}}
+@media(max-width:375px){.lang select{max-width:112px}.brand svg{width:104px;height:20px}}
 
 .to-guide{margin-top:32px}.to-guide+.checkup{margin-top:32px}@media(max-width:900px){.to-guide .btn{width:100%;text-align:center}}
-#moto small{display:block;font-size:1rem;color:var(--soft);margin-top:6px;max-width:62ch}
 .registry .btn{margin-top:24px}.registry h3+p{margin-top:8px}
 .fold{margin-top:40px}.fold summary,.sources summary{cursor:pointer}.fold summary{padding:16px 0;font-weight:500;font-size:1.125rem;border-block:1px solid var(--line)}
 nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:.5em}
@@ -362,3 +361,15 @@ nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--yellow
 .hero :focus-visible{outline-color:#fff;box-shadow:none}
 @media(max-width:900px){.say .acts{flex-wrap:nowrap}.say .btn{min-width:0}}
 @media(max-width:375px){.say .acts{flex-wrap:wrap}}
+.bikes{padding-block:0 96px}
+.bike-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:64px;align-items:center}
+.bike-top img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 40%;border-radius:6px}
+.bike-top .btn{margin-top:24px}.bike-top small{display:block;margin-top:16px;font-size:1rem;color:var(--soft)}
+#sold-bikes{list-style:none;padding:0;margin-top:32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+#sold-bikes .pic{margin-bottom:12px}#sold-bikes img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+#sold-bikes .gift{background:var(--ink)}
+#sold-bikes strong{display:block;font-weight:500;font-size:1.1875rem;line-height:1.4}#sold-bikes li>span{color:var(--soft)}
+.all-thanks{margin-top:32px}
+@media(min-width:901px){.some li:nth-child(n+8):not(.more-reviews){display:none}}
+@media(max-width:900px){.bikes{padding-bottom:52px}.bike-top{grid-template-columns:minmax(0,1fr);gap:20px}.bike-top .btn{width:100%;margin-top:18px}.all-thanks{display:none}
+#sold-bikes{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;margin:24px -24px 0;padding-inline:24px;scrollbar-width:none}#sold-bikes li{flex:0 0 min(64vw,260px);scroll-snap-align:start}}

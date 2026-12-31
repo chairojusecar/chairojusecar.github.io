@@ -350,3 +350,17 @@ Object.assign(WORDS, {
   "เอกสารที่ควรเตรียมและเรื่องควรรู้ก่อนกู้": ["Dokumen dan perkara yang perlu tahu sebelum meminjam", "Documents to prepare and what to know before borrowing", "贷款前需准备的文件与须知", "دوكومن دان ڤركارا يڠ ڤرلو تاهو سبلوم ممينجم"],
   "บังอานัส เจ้าของร้าน ยืนหน้าเต็นท์รถชัยโรจน์ ยูสคาร์ หลังคาสีเหลืองดำ มีรถจอดเรียงอยู่ด้านหลัง": ["Bang Anas, pemilik kedai, di hadapan Chairoj UseCar berbumbung kuning hitam dengan barisan kereta di belakang", "Bang Anas, the owner, in front of Chairoj UseCar with its yellow and black roof and a row of cars behind", "店主 Bang Anas 站在黄黑屋顶的 Chairoj UseCar 门店前，身后停着一排车", "بڠ انس، تواݢ كداي، د هادڤن Chairoj UseCar دڠن باريسن كريتا د بلاكڠ"],
 });
+
+// จักรยานยนต์และรูปลูกค้า
+Object.assign(WORDS, {
+  "จักรยานยนต์มือสอง": ["Motosikal terpakai", "Used motorcycles", "二手摩托车", "موتوسيكل ترڤاكاي"],
+  "จักรยานยนต์มือสองจอดเรียงกันที่ร้าน": ["Barisan motosikal terpakai di kedai", "Used motorcycles lined up at the shop", "门店内排列的二手摩托车", "باريسن موتوسيكل ترڤاكاي د كداي"],
+  "ที่ร้านขายจักรยานยนต์มือสองด้วย รถในรูปขายหมดแล้ว สอบถามรุ่นและราคาที่มีตอนนี้กับร้านได้เลย": ["Kedai juga menjual motosikal terpakai. Yang dalam gambar semuanya sudah dijual. Tanya kedai tentang model dan harga yang ada sekarang.", "The shop also sells used motorcycles. The ones pictured are all sold. Ask the shop which models and prices are available now.", "本店也出售二手摩托车。图中车辆均已售出，现有车型和价格请咨询门店。", "كداي جوݢ منجوال موتوسيكل ترڤاكاي. يڠ دالم ݢمبر سمواڽ سوده دجوال. تاڽ كداي تنتڠ موديل دان هرݢ يڠ اد سكارڠ."],
+  "คันที่ขายเป็นคนละส่วนกับมอเตอร์ไซค์ของแถมในโปรโมชั่น": ["Motosikal untuk dijual berasingan daripada hadiah promosi.", "Motorcycles for sale are separate from the promotion gift.", "在售摩托车与促销赠品无关。", "موتوسيكل اونتوق دجوال براسيڠن دري هديه ڤروموسي."],
+  "{x} สี{y} ขายแล้ว": ["{x}, {y}, sudah dijual", "{x}, {y}, sold", "{x}，{y}，已售", "{x}، {y}، سوده دجوال"],
+  "แดงดำ": ["Merah hitam", "Red and black", "红黑色", "ميره هيتم"],
+  "ขาวน้ำเงิน": ["Putih biru", "White and blue", "白蓝色", "ڤوتيه بيرو"],
+  "ดำ ล้อทอง": ["Hitam, rim emas", "Black, gold wheels", "黑色，金色轮圈", "هيتم، ريم امس"],
+  "แดง ล้อทอง": ["Merah, rim emas", "Red, gold wheels", "红色，金色轮圈", "ميره، ريم امس"],
+  "ดูรูปลูกค้าทั้งหมด {n} รูป": ["Lihat semua {n} gambar pelanggan", "See all {n} customer photos", "查看全部 {n} 张客户照片", "ليهت سموا {n} ݢمبر ڤلڠݢن"],
+});

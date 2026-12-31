@@ -195,7 +195,16 @@ for (const x of ['borrow', 'loan']) {
 }
 if (location.hash === '#loan') tab('loan');
 
-/* ภาพลูกค้ารับรถ */
+/* จักรยานยนต์ที่ขายแล้ว */
+for (const b of SOLD_BIKES) {
+  const li = el('li'), pic = el('div', '', 'pic'), im = Object.assign(el('img'), { src:b.photo, width:880, height:660, loading:'lazy' });
+  keep(im, 'alt', '{x} สี{y} ขายแล้ว', { x:b.name, y:b.color });
+  pic.append(im, el('span', 'ขายแล้ว', 'gift'));
+  li.append(pic, el('strong', b.name), el('span', b.color));
+  $('sold-bikes').append(li);
+}
+
+/* ภาพลูกค้ารับรถ แสดง 7 รูปแรก กดแล้วดูทั้งหมด บนมือถือเลื่อนข้างได้ครบ */
 for (const v of THANKS) {
   const li = el('li'), im = Object.assign(el('img'), { src:v.photo, width:900, height:900, loading:'lazy' });
   keep(im, 'alt', v.label);
@@ -203,9 +212,15 @@ for (const v of THANKS) {
   $('thanks-list').append(li);
 }
 if (THANKS.length) {
-  const li = el('li', '', 'more-reviews');
+  const li = el('li', '', 'more-reviews'), ul = $('thanks-list');
   li.append(el('p', SHOP.reviews), link('อ่านรีวิวบน Facebook', 'https://www.facebook.com/ChairojUseCar/reviews', 'btn'));
-  $('thanks-list').append(li);
+  ul.append(li);
+  if (THANKS.length > 7) {
+    const b = el('button', 'ดูรูปลูกค้าทั้งหมด {n} รูป', 'btn light all-thanks', { n:THANKS.length });
+    b.type = 'button';
+    b.addEventListener('click', () => { ul.classList.remove('some'); b.remove(); ul.children[7].tabIndex = -1; ul.children[7].focus({ preventScroll:true }); });
+    ul.classList.add('some'); ul.after(b);
+  }
   $('thanks').hidden = false;
 }
 
