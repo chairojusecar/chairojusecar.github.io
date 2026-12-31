@@ -50,4 +50,5 @@ Object.assign(WORDS, {
   "ยินดีครับ ถ้าอยากรู้เรื่องไหนเพิ่ม พิมพ์ถามได้เลย": ["Sama-sama. Jika ada soalan lain, taip sahaja.", "You are welcome. If you have another question, just type it.", "不客气，还有问题请直接输入。", "سام-سام. جك اد سوءالن لاين، تاءيڤ سهاج."],
   "ดูรถที่มีตอนนี้": ["Lihat kereta yang ada", "See cars for sale", "查看在售车辆", "ليهت كريتا يڠ اد"],
   "คันนี้ในเว็บไม่ได้ระบุประกันไว้ ถามร้านก่อนนะครับ": ["Laman ini tidak menyatakan waranti untuk kereta ini. Sila tanya kedai dahulu.", "The website does not state a warranty for this car. Please ask the shop first.", "网站未注明此车的保修，请先咨询门店。", "لامن اين تيدق مڽاتاكن جامينن اونتوق كريتا اين. سيلا تاڽ كداي دهولو."],
+  "มีไฟล์แจกฟรี ทั้งปฏิทิน 2570 คู่มือดูแลรถ และใบเช็กรถมือสอง ดาวน์โหลดได้เลยครับ": ["Ada fail percuma: kalendar 2027, panduan jagaan kereta dan senarai semak. Muat turun sahaja.", "There are free files: a 2027 calendar, a car care guide and a used car checklist. Just download them.", "有免费文件：2027 年日历、养车指南和二手车检查表，可直接下载。", "اد فايل ڤرچوما: كلندر 2027، ڤندوان جاݢاءن كريتا دان سناراي سمق. موات تورون سهاج."],
 });

@@ -93,7 +93,7 @@ fs.mkdirSync(at('car'));
 for (const c of cars) fs.writeFileSync(at(`car/${c.id}.html`), page(c));
 
 const day = new Date().toISOString().slice(0, 10);
-const urls = ['', ...['ms', 'en', 'zh-Hans', 'ms-Arab'].map(l => '?lang=' + l), ...['guide.html', 'service.html'].flatMap(f => [f, ...['ms', 'en', 'zh-Hans', 'ms-Arab'].map(l => `${f}?lang=${l}`)]), ...cars.map(c => `car/${c.id}.html`)];
+const urls = ['', ...['ms', 'en', 'zh-Hans', 'ms-Arab'].map(l => '?lang=' + l), ...['guide.html', 'service.html', 'free.html'].flatMap(f => [f, ...['ms', 'en', 'zh-Hans', 'ms-Arab'].map(l => `${f}?lang=${l}`)]), ...cars.map(c => `car/${c.id}.html`)];
 fs.writeFileSync(at('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `<url><loc>${URL}${u}</loc><lastmod>${day}</lastmod></url>`).join('\n')}
@@ -106,6 +106,6 @@ put('shop-data', ld({ '@context':'https://schema.org', ...dealer }));
 put('car-links', `<ul class="more">${cars.map(c => `<li><a href="car/${c.id}.html">${esc(full(c))} ${cost(c)}</a></li>`).join('')}</ul>`);
 const stamp = s => s.replace(/(href|src|srcset)="(\.\.\/)?((?:style\.css|shop\.js|lang\.js|core\.js|app\.js|guide\.css|guide-lang\.js|guide\.js|page\.js|page-lang\.js|bot\.css|bot-lang\.js|bot\.js|shopfront\.webp|shopfront-m\.webp|owner\.webp))(\?v=\w+)?"/g, (_, a, u, f) => `${a}="${u || ''}${f}?v=${require('crypto').createHash('md5').update(fs.readFileSync(at(f))).digest('hex').slice(0, 8)}"`);
 fs.writeFileSync(at('index.html'), stamp(h));
-for (const f of ['guide.html', 'service.html']) fs.writeFileSync(at(f), stamp(fs.readFileSync(at(f), 'utf8')));
+for (const f of ['guide.html', 'service.html', 'free.html']) fs.writeFileSync(at(f), stamp(fs.readFileSync(at(f), 'utf8')));
 for (const c of cars) { const f = at(`car/${c.id}.html`); fs.writeFileSync(f, stamp(fs.readFileSync(f, 'utf8'))); }
 console.log(cars.length, 'cars');
