@@ -3,7 +3,7 @@
 .bot-btn svg{display:block;width:100%;height:100%;overflow:visible}
 .bot-btn:hover{transform:translateY(-4px) rotate(-4deg)}
 .bot-tip{position:absolute;inset-inline-end:88px;top:50%;translate:0 -50%;padding:8px 14px;background:#fff;color:var(--ink);border-radius:6px;font-weight:500;font-size:1rem;line-height:1.4;white-space:nowrap}
-.bot-btn.seen .bot-tip,.over .bot-tip{display:none}.bot-btn.seen:hover .bot-tip{display:block}
+.bot-btn.seen .bot-tip{display:none}.bot-btn.seen:hover .bot-tip{display:block}
 .bot-on .bot-btn{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){.bot-btn:not(.seen){animation:hi 1s 2.5s ease-in-out 2}.bot:not([hidden]){animation:up .22s ease-out}}
 @keyframes hi{0%,100%{transform:none}30%{transform:rotate(-10deg) translateY(-6px)}60%{transform:rotate(6deg)}}

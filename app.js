@@ -553,9 +553,3 @@ try { saved = saved || localStorage.getItem('lang'); } catch {}
 addEventListener('hashchange', route);
 route();
 setLang(saved);
-
-/* หัวเว็บโปร่งใสบนรูปหน้าปก เลื่อนลงแล้วเป็นพื้นขาว */
-const over = () => document.body.classList.toggle('over', !$('home').hidden && scrollY < 40);
-addEventListener('scroll', over, { passive:true });
-new MutationObserver(over).observe($('home'), { attributes:true, attributeFilter:['hidden'] });
-over();
